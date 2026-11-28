@@ -4,12 +4,13 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Mail, Plus, Trash2, Pencil, Sparkles, Clock, Briefcase } from 'lucide-react';
+import { Mail, Plus, Trash2, Pencil, Sparkles, Clock, Briefcase, Download } from 'lucide-react';
 import Button          from '../../components/common/Button.jsx';
 import Alert           from '../../components/common/Alert.jsx';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner.jsx';
 import ConfirmDialog   from '../../components/profile/ConfirmDialog.jsx';
 import * as clService  from '../../services/coverLetters.service.js';
+import { downloadFile } from '../../utils/download.js';
 
 const fmt = (d) => d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
 
@@ -28,6 +29,7 @@ const CoverLettersList = () => {
   const [successMsg,    setSuccessMsg]    = useState(location.state?.successMessage || '');
   const [deleting,      setDeleting]      = useState(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
+  const [downloading,   setDownloading]   = useState(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -55,6 +57,25 @@ const CoverLettersList = () => {
       setTimeout(() => setSuccessMsg(''), 3000);
     } catch { setError('Failed to delete.'); }
     finally { setDeleteLoading(false); setDeleting(null); }
+  };
+
+  const handleDownload = async (coverLetter, format) => {
+    setDownloading(`${coverLetter.id}:${format}`);
+    setError('');
+    try {
+      const slug = (coverLetter.title ?? 'cover-letter')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      await downloadFile(
+        `/exports/cover-letters/${coverLetter.id}/${format}`,
+        `${slug}.${format}`
+      );
+    } catch {
+      setError(`Failed to download the ${format.toUpperCase()} cover letter.`);
+    } finally {
+      setDownloading(null);
+    }
   };
 
   return (
@@ -133,10 +154,28 @@ const CoverLettersList = () => {
                   </p>
                 </div>
 
-                <div className="flex gap-1 pt-3 border-t border-brand-border">
+                <div className="flex flex-wrap gap-1 pt-3 border-t border-brand-border">
                   <Link to={`/cover-letters/${cl.id}/edit`} className="btn-ghost btn-sm flex-1 flex items-center justify-center gap-1.5">
                     <Pencil className="w-3.5 h-3.5" /> Edit
                   </Link>
+                  {['pdf', 'docx'].map(format => {
+                    const isDownloading = downloading === `${cl.id}:${format}`;
+                    return (
+                      <button
+                        key={format}
+                        onClick={() => handleDownload(cl, format)}
+                        disabled={!!downloading}
+                        className="btn-ghost btn-sm flex items-center justify-center gap-1 disabled:opacity-50"
+                        title={`Download ${format.toUpperCase()}`}
+                        aria-label={`Download ${cl.title} as ${format.toUpperCase()}`}
+                      >
+                        {isDownloading
+                          ? <LoadingSpinner size="sm" />
+                          : <Download className="w-3.5 h-3.5" />}
+                        <span className="text-xs">{format.toUpperCase()}</span>
+                      </button>
+                    );
+                  })}
                   <button onClick={() => setDeleting(cl)} className="btn-ghost btn-sm hover:text-red-500">
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
