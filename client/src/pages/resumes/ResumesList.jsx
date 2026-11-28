@@ -8,11 +8,12 @@ import { useLocation, useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   FileText, Plus, Copy, Trash2, ChevronRight, Sparkles, Clock,
-  FileEdit, AlertCircle,
+  FileEdit, AlertCircle, Download,
 } from 'lucide-react';
 import Button         from '../../components/common/Button.jsx';
 import Alert          from '../../components/common/Alert.jsx';
 import { LoadingSpinner } from '../../components/common/LoadingSpinner.jsx';
+import { downloadFile } from '../../utils/download.js';
 import ConfirmDialog  from '../../components/profile/ConfirmDialog.jsx';
 import * as resumeService from '../../services/resumes.service.js';
 
@@ -33,6 +34,7 @@ const ResumesList = () => {
   const [deleting,      setDeleting]      = useState(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
   const [duplicating,   setDuplicating]   = useState(null);
+  const [downloading,   setDownloading]   = useState(null);
 
   // ── Fetch resumes on mount ──────────────────────────────────────────────────
   const loadResumes = useCallback(async () => {
@@ -83,6 +85,25 @@ const ResumesList = () => {
     } finally {
       setDeleteLoading(false);
       setDeleting(null);
+    }
+  };
+
+  const handleDownload = async (resume, format) => {
+    setDownloading(`${resume.id}:${format}`);
+    setError('');
+    try {
+      const slug = (resume.title ?? 'resume')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      await downloadFile(
+        `/exports/resumes/${resume.id}/${format}`,
+        `${slug}-resume.${format}`
+      );
+    } catch {
+      setError(`Failed to download the ${format.toUpperCase()} resume.`);
+    } finally {
+      setDownloading(null);
     }
   };
 
@@ -186,7 +207,7 @@ const ResumesList = () => {
                 </div>
 
                 {/* Actions */}
-                <div className="flex items-center gap-1 pt-3 border-t border-brand-border">
+                <div className="flex flex-wrap items-center gap-1 pt-3 border-t border-brand-border">
                   <button
                     onClick={() => navigate(`/resume/${resume.id}/edit`)}
                     className="btn-ghost btn-sm flex-1"
@@ -212,6 +233,24 @@ const ResumesList = () => {
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
+                  {['pdf', 'docx'].map(format => {
+                    const isDownloading = downloading === `${resume.id}:${format}`;
+                    return (
+                      <button
+                        key={format}
+                        onClick={() => handleDownload(resume, format)}
+                        disabled={!!downloading}
+                        className="btn-ghost btn-sm flex items-center justify-center gap-1 disabled:opacity-50"
+                        title={`Download ${format.toUpperCase()}`}
+                        aria-label={`Download ${resume.title} as ${format.toUpperCase()}`}
+                      >
+                        {isDownloading
+                          ? <LoadingSpinner size="sm" />
+                          : <Download className="w-3.5 h-3.5" />}
+                        <span className="text-xs">{format.toUpperCase()}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </motion.div>

@@ -22,13 +22,14 @@ import {
   FileText, Save, Undo2, Redo2, History, Copy, Eye,
   Briefcase, GraduationCap, Zap, FolderOpen, Award, Layout,
   ChevronUp, ChevronDown, Plus, Trash2, X, Sparkles,
-  ArrowLeft, Palette,
+  ArrowLeft, Palette, Download,
 } from 'lucide-react';
 import Button          from '../../components/common/Button.jsx';
 import Alert           from '../../components/common/Alert.jsx';
 import { LoadingSpinner, PageLoader } from '../../components/common/LoadingSpinner.jsx';
 import ResumePreview   from '../../components/resume/ResumePreview.jsx';
 import * as resumeService from '../../services/resumes.service.js';
+import { downloadFile } from '../../utils/download.js';
 import { useAuth }     from '../../context/AuthContext.jsx';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -83,6 +84,7 @@ const ResumeEditor = () => {
   const [duplicateLoading, setDuplicateLoading] = useState(false);
   const [restoreLoading,   setRestoreLoading]   = useState(false);
   const [improvingSection, setImprovingSection] = useState(null);
+  const [downloading,      setDownloading]      = useState(null); // 'pdf' | 'docx' | null
 
   // ── Undo/redo ──────────────────────────────────────────────────────────────
   const [undoStack, setUndoStack] = useState([]);
@@ -274,6 +276,23 @@ const ResumeEditor = () => {
     }
   };
 
+  // ── Download PDF / DOCX ──────────────────────────────────────────────────
+  const handleDownload = async (format) => {
+    setDownloading(format);
+    setError('');
+    try {
+      const slug = (resume?.title ?? 'resume').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      await downloadFile(
+        `/exports/resumes/${resumeId}/${format}`,
+        `${slug}-resume.${format}`
+      );
+    } catch (err) {
+      setError(`Download failed: ${err?.response?.data?.message ?? err.message}`);
+    } finally {
+      setDownloading(null);
+    }
+  };
+
   // ── Render guard ─────────────────────────────────────────────────────────────
   if (loading) return <PageLoader />;
 
@@ -327,6 +346,18 @@ const ResumeEditor = () => {
           </button>
           <button onClick={handleDuplicate} disabled={duplicateLoading} className="btn-ghost btn-sm" title="Duplicate">
             {duplicateLoading ? <LoadingSpinner size="sm" /> : <Copy className="w-4 h-4" />}
+          </button>
+          <div className="w-px h-5 bg-brand-border mx-1" />
+          {/* Download PDF / DOCX */}
+          <button onClick={() => handleDownload('pdf')} disabled={!!downloading}
+            className="btn-ghost btn-sm flex items-center gap-1 disabled:opacity-50" title="Download PDF">
+            {downloading === 'pdf' ? <LoadingSpinner size="sm" /> : <Download className="w-3.5 h-3.5" />}
+            <span className="hidden sm:inline text-xs">PDF</span>
+          </button>
+          <button onClick={() => handleDownload('docx')} disabled={!!downloading}
+            className="btn-ghost btn-sm flex items-center gap-1 disabled:opacity-50" title="Download DOCX">
+            {downloading === 'docx' ? <LoadingSpinner size="sm" /> : <Download className="w-3.5 h-3.5" />}
+            <span className="hidden sm:inline text-xs">DOCX</span>
           </button>
           <div className="w-px h-5 bg-brand-border mx-1" />
           <Button onClick={handleSave} variant="primary" size="sm" loading={saving} className="flex items-center gap-1.5">

@@ -15,12 +15,13 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Mail, Save, ArrowLeft, Sparkles, Wand2, Eye, X,
-  Clock, FileText, Hash,
+  Clock, FileText, Hash, Download,
 } from 'lucide-react';
 import Button          from '../../components/common/Button.jsx';
 import Alert           from '../../components/common/Alert.jsx';
-import { PageLoader }  from '../../components/common/LoadingSpinner.jsx';
+import { PageLoader, LoadingSpinner } from '../../components/common/LoadingSpinner.jsx';
 import * as clService  from '../../services/coverLetters.service.js';
+import { downloadFile } from '../../utils/download.js';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -71,6 +72,7 @@ const CoverLetterEditor = () => {
   const [showRewrite,    setShowRewrite]    = useState(false);
   const [rewriteInstructions, setRewriteInstructions] = useState('');
   const [rewriting,      setRewriting]      = useState(false);
+  const [downloading,    setDownloading]    = useState(null); // 'pdf' | 'docx' | null
 
   const autosaveTimerRef = useRef(null);
 
@@ -163,6 +165,23 @@ const CoverLetterEditor = () => {
     }
   };
 
+  // ── Download PDF / DOCX ──────────────────────────────────────────────────
+  const handleDownload = async (format) => {
+    setDownloading(format);
+    setError('');
+    try {
+      const slug = (cl?.title ?? 'cover-letter').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      await downloadFile(
+        `/exports/cover-letters/${id}/${format}`,
+        `${slug}.${format}`
+      );
+    } catch (err) {
+      setError(`Download failed: ${err?.response?.data?.message ?? err.message}`);
+    } finally {
+      setDownloading(null);
+    }
+  };
+
   // ── Render guard ──────────────────────────────────────────────────────────
   if (loading) return <PageLoader />;
   if (!cl && !loading) {
@@ -199,6 +218,18 @@ const CoverLetterEditor = () => {
           <button onClick={() => setShowRewrite(v => !v)} className="btn-ghost btn-sm flex items-center gap-1.5" title="AI rewrite">
             <Wand2 className="w-4 h-4" />
             <span className="hidden sm:inline text-xs">AI Rewrite</span>
+          </button>
+          <div className="w-px h-5 bg-brand-border mx-1" />
+          {/* Download PDF / DOCX */}
+          <button onClick={() => handleDownload('pdf')} disabled={!!downloading}
+            className="btn-ghost btn-sm flex items-center gap-1 disabled:opacity-50" title="Download PDF">
+            {downloading === 'pdf' ? <LoadingSpinner size="sm" /> : <Download className="w-3.5 h-3.5" />}
+            <span className="hidden sm:inline text-xs">PDF</span>
+          </button>
+          <button onClick={() => handleDownload('docx')} disabled={!!downloading}
+            className="btn-ghost btn-sm flex items-center gap-1 disabled:opacity-50" title="Download DOCX">
+            {downloading === 'docx' ? <LoadingSpinner size="sm" /> : <Download className="w-3.5 h-3.5" />}
+            <span className="hidden sm:inline text-xs">DOCX</span>
           </button>
           <div className="w-px h-5 bg-brand-border mx-1" />
           <Button onClick={handleSave} variant="primary" size="sm" loading={saving} className="flex items-center gap-1.5">
