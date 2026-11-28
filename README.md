@@ -50,7 +50,7 @@ careercraft-ai/
 
 ```bash
 git clone <your-repository-url>
-cd careercraft-ai
+cd AI-resume-builder
 ```
 
 ### 2. Install backend dependencies
