@@ -294,4 +294,5 @@ const ResultSection = ({ icon: Icon, title, items = [], empty, tone, bullets = f
   );
 };
 
+
 export default ATSChecker;
