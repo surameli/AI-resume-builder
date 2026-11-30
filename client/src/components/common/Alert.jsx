@@ -30,6 +30,7 @@ export const Alert = ({ type = 'info', message, dismissible = false, className =
           aria-label="Dismiss"
         >
           <X className="w-4 h-4" />
+          
         </button>
       )}
     </div>

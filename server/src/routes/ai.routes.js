@@ -42,4 +42,5 @@ router.post('/rewrite-cover-letter',  aiLimiter, validate(rewriteCoverLetterSche
 // Phase 10
 router.post('/career-assistant', (req, res) => res.status(501).json({ success: false, message: 'Career assistant coming in Phase 10' }));
 
+
 export default router;
