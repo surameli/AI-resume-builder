@@ -5,6 +5,7 @@ import * as resumeService from '../services/resumes.service.js';
 import {
   generateResume as aiGenerateResume,
   improveContent as aiImproveContent,
+  analyzeResumeATS,
   recordAIUsage,
 } from '../services/ai.service.js';
 import {
@@ -163,6 +164,24 @@ export const improveContent = async (req, res, next) => {
       });
     }
 
+    next(err);
+  }
+};
+
+export const analyzeATS = async (req, res, next) => {
+  try {
+    const result = await analyzeResumeATS(req.user.id, req.body);
+    return sendSuccess(res, result, 'ATS analysis complete');
+  } catch (err) {
+    if (err.statusCode !== 429 && err.statusCode !== 404 && err.statusCode !== 400) {
+      await recordAIUsage(req.user.id, 'ATS_ANALYSIS', 0, false, { error: err.message });
+    }
+    if (err.statusCode) {
+      return res.status(err.statusCode).json({
+        success: false,
+        message: err.message,
+      });
+    }
     next(err);
   }
 };

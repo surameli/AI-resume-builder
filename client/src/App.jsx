@@ -42,6 +42,7 @@ import CoverLetterEditor  from './pages/cover-letters/CoverLetterEditor.jsx';
 
 // Placeholder pages for phases 7-12
 import ComingSoon from './pages/ComingSoon.jsx';
+import ATSChecker from './pages/ats/ATSChecker.jsx';
 
 const App = () => {
   return (
@@ -146,7 +147,7 @@ const App = () => {
           <Route path="/ats-checker" element={
             <ProtectedRoute>
               <DashboardLayout>
-                <ComingSoon feature="ATS Resume Checker" phase="Phase 8" />
+                <ATSChecker />
               </DashboardLayout>
             </ProtectedRoute>
           } />
