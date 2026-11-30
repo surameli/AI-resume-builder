@@ -18,6 +18,10 @@ import {
 } from '../prompts/jobAnalysis.js';
 import { normalizeExtractedData } from '../validators/jobs.validator.js';
 import { env } from '../config/env.js';
+import {
+  ATS_ANALYSIS_SYSTEM_PROMPT,
+  buildATSAnalysisUserPrompt,
+} from '../prompts/atsAnalysis.js';
 
 // ─── AI usage limit checking ──────────────────────────────────────────────────
 
@@ -116,6 +120,82 @@ export const analyzeJobDescription = async (userId, rawText) => {
   });
 
   return { extractedData, usage };
+};
+
+// ─── ATS Resume Analysis ───────────────────────────────────────────────────────
+
+export const analyzeResumeATS = async (userId, { resumeId, jobDescriptionId, rawJobText }) => {
+  await checkUsageLimit(userId, 'ATS_ANALYSIS');
+
+  const resume = await prisma.resume.findUnique({
+    where: { id: resumeId },
+  });
+  if (!resume || resume.userId !== userId) {
+    const e = new Error('Resume not found');
+    e.statusCode = 404;
+    throw e;
+  }
+
+  let job = null;
+  if (jobDescriptionId) {
+    job = await prisma.jobDescription.findUnique({
+      where: { id: jobDescriptionId },
+    });
+    if (!job || job.userId !== userId) {
+      const e = new Error('Job description not found');
+      e.statusCode = 404;
+      throw e;
+    }
+  }
+
+  const jobText = job?.rawText || rawJobText?.trim();
+  if (!jobText) {
+    const e = new Error('Please provide a job description');
+    e.statusCode = 400;
+    throw e;
+  }
+
+  const { data, usage } = await callGroqJSON({
+    messages: [
+      { role: 'system', content: ATS_ANALYSIS_SYSTEM_PROMPT },
+      {
+        role: 'user',
+        content: buildATSAnalysisUserPrompt(
+          resume.content,
+          jobText,
+          job?.title,
+          job?.company
+        ),
+      },
+    ],
+    temperature: 0.2,
+    maxTokens: 2500,
+  });
+
+  const results = {
+    matchedKeywords: Array.isArray(data.matchedKeywords) ? data.matchedKeywords : [],
+    missingKeywords: Array.isArray(data.missingKeywords) ? data.missingKeywords : [],
+    strengths: Array.isArray(data.strengths) ? data.strengths : [],
+    weaknesses: Array.isArray(data.weaknesses) ? data.weaknesses : [],
+    recommendations: Array.isArray(data.recommendations) ? data.recommendations : [],
+  };
+  const score = Math.max(0, Math.min(100, Number(data.score) || 0));
+
+  await prisma.aTSAnalysis.create({
+    data: {
+      userId,
+      resumeId,
+      jobDescriptionId: job?.id ?? null,
+      score,
+      results,
+    },
+  });
+  await recordAIUsage(userId, 'ATS_ANALYSIS', usage.totalTokens, true, {
+    resumeId,
+    jobDescriptionId: job?.id ?? null,
+  });
+
+  return { score, results, usage };
 };
 
 

@@ -131,3 +131,12 @@ export const improveContentSchema = z.object({
     .optional()
     .default(''),
 });
+
+export const atsAnalysisSchema = z.object({
+  resumeId: z.string().uuid(),
+  jobDescriptionId: z.string().uuid().optional().nullable(),
+  rawJobText: z.string().max(30000).optional().nullable(),
+}).refine(
+  (value) => Boolean(value.jobDescriptionId || value.rawJobText?.trim()),
+  { message: 'Select a saved job or paste a job description', path: ['rawJobText'] }
+);

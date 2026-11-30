@@ -18,3 +18,4 @@ export const restoreVersion = (id, versionId)           => api.post(`/resumes/${
 // ─── AI Generation ──────────────────────────────────────────────────────────────
 export const generateResume = (data)   => api.post('/ai/generate-resume', data);
 export const improveContent = (data)   => api.post('/ai/improve-content', data);
+export const analyzeATS = (data)        => api.post('/ai/analyze-ats', data);

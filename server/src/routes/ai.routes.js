@@ -12,7 +12,11 @@ import { authenticate } from '../middleware/authenticate.js';
 import { validate } from '../middleware/validate.js';
 import { aiLimiter } from '../middleware/rateLimiter.js';
 import { analyzeJobSchema } from '../validators/jobs.validator.js';
-import { generateResumeSchema, improveContentSchema } from '../validators/resumes.validator.js';
+import {
+  generateResumeSchema,
+  improveContentSchema,
+  atsAnalysisSchema,
+} from '../validators/resumes.validator.js';
 import { generateCoverLetterSchema, rewriteCoverLetterSchema } from '../validators/coverLetters.validator.js';
 import { analyzeJob } from '../controllers/jobs.controller.js';
 import { generateResume, improveContent } from '../controllers/resumes.controller.js';
@@ -20,6 +24,7 @@ import {
   generateCoverLetterHandler,
   rewriteCoverLetterHandler,
 } from '../controllers/coverLetters.controller.js';
+import { analyzeATS } from '../controllers/resumes.controller.js';
 
 const router = Router();
 router.use(authenticate);
@@ -29,6 +34,8 @@ router.post('/analyze-job',          aiLimiter, validate(analyzeJobSchema),     
 // Phase 4
 router.post('/generate-resume',      aiLimiter, validate(generateResumeSchema),      generateResume);
 router.post('/improve-content',      aiLimiter, validate(improveContentSchema),      improveContent);
+// Phase 8
+router.post('/analyze-ats',          aiLimiter, validate(atsAnalysisSchema),          analyzeATS);
 // Phase 6
 router.post('/generate-cover-letter', aiLimiter, validate(generateCoverLetterSchema), generateCoverLetterHandler);
 router.post('/rewrite-cover-letter',  aiLimiter, validate(rewriteCoverLetterSchema),  rewriteCoverLetterHandler);
