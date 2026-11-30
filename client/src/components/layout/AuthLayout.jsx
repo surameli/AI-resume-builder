@@ -29,6 +29,7 @@ export const AuthLayout = ({ children, title, subtitle }) => {
             <Sparkles className="w-5 h-5 text-white" />
           </div>
           <span className="text-white text-xl font-bold tracking-tight">CareerCraft AI</span>
+          
         </Link>
 
         {/* Testimonial / value prop */}
