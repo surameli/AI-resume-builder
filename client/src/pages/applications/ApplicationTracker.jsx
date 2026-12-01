@@ -68,6 +68,7 @@ const ApplicationTracker = () => {
     setEditing(null);
     setForm(emptyForm);
     setModalOpen(true);
+    
   };
 
   const openEdit = (application) => {

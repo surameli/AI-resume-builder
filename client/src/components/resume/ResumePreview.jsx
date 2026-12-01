@@ -45,7 +45,7 @@ const SectionTitle = ({ children, template, accentColor }) => {
     graduate:     'text-xs font-bold uppercase tracking-widest border-b border-gray-300 pb-1 mb-3',
     academic:     'text-sm font-bold uppercase tracking-wide border-b border-gray-400 pb-0.5 mb-2',
   };
-  
+
 
   const style = styles[template] || styles.professional;
 
@@ -53,6 +53,7 @@ const SectionTitle = ({ children, template, accentColor }) => {
     return <h3 className={style} style={{ borderColor: accentColor, color: accentColor }}>{children}</h3>;
   }
   return <h3 className={style}>{children}</h3>;
+  
 };
 
 // ─── Experience section ─────────────────────────────────────────────────────────
