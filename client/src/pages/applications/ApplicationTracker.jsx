@@ -234,32 +234,34 @@ const ApplicationTracker = () => {
         {modalOpen && (
           <>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/40 z-50" onClick={() => !saving && setModalOpen(false)} />
-            <motion.div initial={{ opacity: 0, scale: 0.96, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 12 }} className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[calc(100%-2rem)] max-w-xl max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-modal p-6" role="dialog" aria-modal="true">
-              <div className="flex items-center justify-between mb-5">
-                <h2 className="text-lg font-semibold text-brand-text">{editing ? 'Edit application' : 'Add application'}</h2>
-                <button onClick={() => setModalOpen(false)} className="btn-ghost btn-sm" disabled={saving}><X className="w-4 h-4" /></button>
-              </div>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div><label className="form-label">Company *</label><input className="form-input" value={form.company} onChange={(event) => updateForm('company', event.target.value)} required /></div>
-                  <div><label className="form-label">Job title *</label><input className="form-input" value={form.jobTitle} onChange={(event) => updateForm('jobTitle', event.target.value)} required /></div>
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+              <motion.div initial={{ opacity: 0, scale: 0.96, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96, y: 12 }} className="w-full max-w-xl max-h-[calc(100vh-2rem)] overflow-y-auto bg-white rounded-2xl shadow-modal p-5 sm:p-6 pointer-events-auto" role="dialog" aria-modal="true">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-lg font-semibold text-brand-text">{editing ? 'Edit application' : 'Add application'}</h2>
+                  <button onClick={() => setModalOpen(false)} className="btn-ghost btn-sm" disabled={saving}><X className="w-4 h-4" /></button>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div><label className="form-label">Status</label><select className="form-input" value={form.status} onChange={(event) => updateForm('status', event.target.value)}>{STATUSES.map((status) => <option key={status} value={status}>{STATUS_LABELS[status]}</option>)}</select></div>
-                  <div><label className="form-label">Job URL</label><input type="url" className="form-input" value={form.jobUrl} onChange={(event) => updateForm('jobUrl', event.target.value)} placeholder="https://" /></div>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div><label className="form-label">Applied</label><input type="date" className="form-input" value={form.applicationDate} onChange={(event) => updateForm('applicationDate', event.target.value)} /></div>
-                  <div><label className="form-label">Deadline</label><input type="date" className="form-input" value={form.deadline} onChange={(event) => updateForm('deadline', event.target.value)} /></div>
-                  <div><label className="form-label">Interview</label><input type="date" className="form-input" value={form.interviewDate} onChange={(event) => updateForm('interviewDate', event.target.value)} /></div>
-                </div>
-                <div><label className="form-label">Notes</label><textarea className="form-input min-h-24 resize-y" value={form.notes} onChange={(event) => updateForm('notes', event.target.value)} placeholder="Contacts, preparation, follow-ups..." /></div>
-                <div className="flex justify-end gap-3 pt-2">
-                  <button type="button" onClick={() => setModalOpen(false)} className="btn-secondary" disabled={saving}>Cancel</button>
-                  <Button type="submit" variant="primary" disabled={saving}>{saving ? 'Saving...' : editing ? 'Save changes' : 'Add application'}</Button>
-                </div>
-              </form>
-            </motion.div>
+                <form onSubmit={handleSubmit} className="space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div><label className="form-label">Company *</label><input className="form-input" value={form.company} onChange={(event) => updateForm('company', event.target.value)} required /></div>
+                    <div><label className="form-label">Job title *</label><input className="form-input" value={form.jobTitle} onChange={(event) => updateForm('jobTitle', event.target.value)} required /></div>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div><label className="form-label">Status</label><select className="form-input" value={form.status} onChange={(event) => updateForm('status', event.target.value)}>{STATUSES.map((status) => <option key={status} value={status}>{STATUS_LABELS[status]}</option>)}</select></div>
+                    <div><label className="form-label">Job URL</label><input type="url" className="form-input" value={form.jobUrl} onChange={(event) => updateForm('jobUrl', event.target.value)} placeholder="https://" /></div>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div><label className="form-label">Applied</label><input type="date" className="form-input" value={form.applicationDate} onChange={(event) => updateForm('applicationDate', event.target.value)} /></div>
+                    <div><label className="form-label">Deadline</label><input type="date" className="form-input" value={form.deadline} onChange={(event) => updateForm('deadline', event.target.value)} /></div>
+                    <div><label className="form-label">Interview</label><input type="date" className="form-input" value={form.interviewDate} onChange={(event) => updateForm('interviewDate', event.target.value)} /></div>
+                  </div>
+                  <div><label className="form-label">Notes</label><textarea className="form-input min-h-20 max-h-32 resize-y" value={form.notes} onChange={(event) => updateForm('notes', event.target.value)} placeholder="Contacts, preparation, follow-ups..." /></div>
+                  <div className="sticky bottom-0 bg-white flex justify-end gap-3 pt-3 pb-1 border-t border-brand-border mt-1">
+                    <button type="button" onClick={() => setModalOpen(false)} className="btn-secondary" disabled={saving}>Cancel</button>
+                    <Button type="submit" variant="primary" disabled={saving}>{saving ? 'Saving...' : editing ? 'Save changes' : 'Add application'}</Button>
+                  </div>
+                </form>
+              </motion.div>
+            </div>
           </>
         )}
       </AnimatePresence>
