@@ -43,6 +43,7 @@ import CoverLetterEditor  from './pages/cover-letters/CoverLetterEditor.jsx';
 // Placeholder pages for phases 7-12
 import ComingSoon from './pages/ComingSoon.jsx';
 import ATSChecker from './pages/ats/ATSChecker.jsx';
+import ApplicationTracker from './pages/applications/ApplicationTracker.jsx';
 
 const App = () => {
   return (
@@ -156,7 +157,7 @@ const App = () => {
           <Route path="/applications" element={
             <ProtectedRoute>
               <DashboardLayout>
-                <ComingSoon feature="Job Application Tracker" phase="Phase 9" />
+                <ApplicationTracker />
               </DashboardLayout>
             </ProtectedRoute>
           } />
