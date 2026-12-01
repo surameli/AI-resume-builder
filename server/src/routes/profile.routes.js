@@ -121,4 +121,5 @@ router.post('/certifications',        validate(createCertificationSchema),  prof
 router.put('/certifications/:id',     validate(updateCertificationSchema),  profileController.updateCertification);
 router.delete('/certifications/:id',  profileController.deleteCertification);
 
+
 export default router;

@@ -6,6 +6,7 @@
  *   PUT    /api/cover-letters/:id        → updateCoverLetter
  *   DELETE /api/cover-letters/:id        → deleteCoverLetter
  */
+
 import { Router } from 'express';
 import { authenticate } from '../middleware/authenticate.js';
 import { validate } from '../middleware/validate.js';

@@ -11,6 +11,7 @@ export const normalizeCoverLetterResponse = (data) => {
         502
       );
     }
+    
 
     normalized[field] = data[field].trim();
   }
