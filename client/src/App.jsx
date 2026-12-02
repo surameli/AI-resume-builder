@@ -44,6 +44,7 @@ import CoverLetterEditor  from './pages/cover-letters/CoverLetterEditor.jsx';
 import ComingSoon from './pages/ComingSoon.jsx';
 import ATSChecker from './pages/ats/ATSChecker.jsx';
 import ApplicationTracker from './pages/applications/ApplicationTracker.jsx';
+import CareerAssistant from './pages/assistant/CareerAssistant.jsx';
 
 const App = () => {
   return (
@@ -166,7 +167,7 @@ const App = () => {
           <Route path="/career-assistant" element={
             <ProtectedRoute>
               <DashboardLayout>
-                <ComingSoon feature="AI Career Assistant" phase="Phase 10" />
+                <CareerAssistant />
               </DashboardLayout>
             </ProtectedRoute>
           } />
