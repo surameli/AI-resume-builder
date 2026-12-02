@@ -25,6 +25,8 @@ import {
   rewriteCoverLetterHandler,
 } from '../controllers/coverLetters.controller.js';
 import { analyzeATS } from '../controllers/resumes.controller.js';
+import * as careerAssistantController from '../controllers/careerAssistant.controller.js';
+import { sendCareerAssistantMessageSchema } from '../validators/careerAssistant.validator.js';
 
 const router = Router();
 router.use(authenticate);
@@ -39,8 +41,11 @@ router.post('/analyze-ats',          aiLimiter, validate(atsAnalysisSchema),    
 // Phase 6
 router.post('/generate-cover-letter', aiLimiter, validate(generateCoverLetterSchema), generateCoverLetterHandler);
 router.post('/rewrite-cover-letter',  aiLimiter, validate(rewriteCoverLetterSchema),  rewriteCoverLetterHandler);
-// Phase 10
-router.post('/career-assistant', (req, res) => res.status(501).json({ success: false, message: 'Career assistant coming in Phase 10' }));
+// Phase 10 — AI career assistant
+router.get('/career-assistant/conversations', careerAssistantController.listConversations);
+router.get('/career-assistant/conversations/:id', careerAssistantController.getConversation);
+router.delete('/career-assistant/conversations/:id', careerAssistantController.deleteConversation);
+router.post('/career-assistant', aiLimiter, validate(sendCareerAssistantMessageSchema), careerAssistantController.sendMessage);
 
 
 export default router;
