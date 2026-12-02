@@ -1,5 +1,19 @@
+
 import { useEffect, useRef, useState } from 'react';
-import { Bot, MessageSquare, Plus, Send, Sparkles, Trash2, User } from 'lucide-react';
+import {
+  Bot,
+  MessageSquare,
+  Plus,
+  Send,
+  Sparkles,
+  Trash2,
+  User,
+  Copy,
+  Check,
+} from 'lucide-react';
+
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { motion } from 'framer-motion';
 import Alert from '../../components/common/Alert.jsx';
 import Button from '../../components/common/Button.jsx';
@@ -7,10 +21,110 @@ import { LoadingSpinner } from '../../components/common/LoadingSpinner.jsx';
 import * as assistantService from '../../services/careerAssistant.service.js';
 
 const suggestions = [
+  'Create a professional resume for me',
+  'Write a business proposal',
+  'Explain a programming concept',
   'Help me prepare for an interview',
-  'How can I improve my job search?',
-  'Review my career direction',
+  'Write a professional email',
+  'Give me a career development roadmap',
 ];
+
+const AssistantMessage = ({ content }) => {
+  const [copied, setCopied] = useState(false);
+
+  const copyMessage = async () => {
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard access may be unavailable.
+    }
+  };
+
+  return (
+    <div className="min-w-0 w-full">
+      <div className="prose prose-sm max-w-none
+        prose-headings:text-brand-text
+        prose-p:text-brand-text
+        prose-strong:text-brand-text
+        prose-li:text-brand-text
+        prose-a:text-brand-orange
+        prose-th:text-brand-text
+        prose-td:text-brand-text
+        prose-code:text-brand-orange
+        prose-pre:bg-brand-border
+        prose-blockquote:border-brand-orange
+        prose-hr:border-brand-border">
+
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          components={{
+            table: ({ children }) => (
+              <div className="overflow-x-auto my-4">
+                <table className="w-full border-collapse text-sm">
+                  {children}
+                </table>
+              </div>
+            ),
+
+            th: ({ children }) => (
+              <th className="border border-brand-border bg-brand-border/40 px-3 py-2 text-left font-semibold">
+                {children}
+              </th>
+            ),
+
+            td: ({ children }) => (
+              <td className="border border-brand-border px-3 py-2">
+                {children}
+              </td>
+            ),
+
+            pre: ({ children }) => (
+              <pre className="overflow-x-auto rounded-xl p-4 my-3 text-xs">
+                {children}
+              </pre>
+            ),
+
+            a: ({ href, children }) => (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-brand-orange underline"
+              >
+                {children}
+              </a>
+            ),
+          }}
+        >
+          {content}
+        </ReactMarkdown>
+      </div>
+
+      <div className="flex justify-end mt-3">
+        <button
+          type="button"
+          onClick={copyMessage}
+          className="flex items-center gap-1.5 text-xs text-brand-muted hover:text-brand-orange transition-colors"
+          aria-label="Copy response"
+        >
+          {copied ? (
+            <>
+              <Check className="w-3.5 h-3.5" />
+              Copied
+            </>
+          ) : (
+            <>
+              <Copy className="w-3.5 h-3.5" />
+              Copy response
+            </>
+          )}
+        </button>
+      </div>
+    </div>
+  );
+};
 
 const CareerAssistant = () => {
   const [conversations, setConversations] = useState([]);
@@ -170,9 +284,23 @@ const CareerAssistant = () => {
                   return (
                     <motion.div key={`${index}-${message.role}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className={`flex gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}>
                       {!isUser && <div className="w-8 h-8 rounded-xl bg-brand-orange/10 text-brand-orange flex items-center justify-center shrink-0"><Bot className="w-4 h-4" /></div>}
-                      <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${isUser ? 'bg-brand-orange text-white rounded-br-md' : 'bg-brand-bg text-brand-text rounded-bl-md'}`}>
-                        {message.content}
-                      </div>
+                      
+<div
+  className={`min-w-0 rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+    isUser
+      ? 'max-w-[85%] bg-brand-orange text-white rounded-br-md'
+      : 'w-full bg-brand-bg text-brand-text rounded-bl-md'
+  }`}
+>
+  {isUser ? (
+    <div className="whitespace-pre-wrap break-words">
+      {message.content}
+    </div>
+  ) : (
+    <AssistantMessage content={message.content} />
+  )}
+</div>
+
                       {isUser && <div className="w-8 h-8 rounded-xl bg-brand-border text-brand-muted flex items-center justify-center shrink-0"><User className="w-4 h-4" /></div>}
                     </motion.div>
                   );
