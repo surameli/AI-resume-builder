@@ -10,7 +10,7 @@ CareerCraft AI is an AI-powered resume builder that helps users create professio
 - AI-powered resume generation
 - Generate customized cover letters
 - Analyze job descriptions
-- ATS resume analysis
+-  ATS(Applicant Tracking System) resume analysis
 - Multiple resume templates
 - Export resumes as PDF and DOCX
 - Track job applications
