@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  FileText, Mail, Send, Sparkles, Plus, BarChart2,
+  FileText, Mail, Send, Sparkles, Plus,
   MessageSquare, TrendingUp, Clock, ChevronRight, Briefcase,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -143,15 +143,21 @@ const Dashboard = () => {
     <div className="space-y-6 animate-fade-in">
 
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-brand-text">
-          {greeting}, {firstName} 👋
-        </h1>
+      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#142D24] to-[#1E4937] p-6 sm:p-8 shadow-sm">
+  <div className="relative z-10">
+    <h1 className="text-2xl sm:text-3xl font-bold text-white">
+      {greeting}, {firstName} 👋
+    </h1>
 
-        <p className="text-brand-muted text-sm mt-1">
-          Here's what's happening with your job search.
-        </p>
-      </div>
+    <p className="text-emerald-100 text-sm mt-2">
+      Here's what's happening with your job search.
+    </p>
+  </div>
+
+  {/* Decorative background circle */}
+  <div className="absolute -right-10 -top-16 w-48 h-48 rounded-full bg-emerald-400/10" />
+  <div className="absolute -right-4 -bottom-24 w-40 h-40 rounded-full bg-emerald-300/10" />
+</div>
 
       {error && <Alert type="error" message={error} />}
 
@@ -170,7 +176,7 @@ const Dashboard = () => {
             icon={FileText}
             label="Resumes"
             value={stats.stats.totalResumes}
-            color="bg-blue-50 text-brand-accent"
+            color="bg-emerald-50 text-emerald-700"
             to="/resumes"
           />
 
@@ -178,7 +184,7 @@ const Dashboard = () => {
             icon={Mail}
             label="Cover Letters"
             value={stats.stats.totalCoverLetters}
-            color="bg-purple-50 text-purple-600"
+            color="bg-[#142D24]/10 text-[#142D24]"
             to="/cover-letters"
           />
 
@@ -186,7 +192,7 @@ const Dashboard = () => {
             icon={Send}
             label="Applications"
             value={stats.stats.totalApplications}
-            color="bg-green-50 text-green-600"
+            color="bg-green-100 text-green-700"
             to="/applications"
           />
 
@@ -214,7 +220,7 @@ const Dashboard = () => {
             label="Build a resume"
             description="AI-powered resume tailored to a job"
             to="/resume/create"
-            color="bg-brand-accent/10 text-brand-accent"
+            color="bg-emerald-100 text-emerald-700"
           />
 
           <QuickAction
@@ -222,7 +228,7 @@ const Dashboard = () => {
             label="Analyze a job"
             description="Paste a job description and extract requirements"
             to="/job-analyzer"
-            color="bg-blue-50 text-blue-600"
+            color="bg-[#142D24]/10 text-[#142D24]"
           />
 
           <QuickAction
@@ -230,7 +236,7 @@ const Dashboard = () => {
             label="Career assistant"
             description="Ask the AI about your career questions"
             to="/career-assistant"
-            color="bg-purple-50 text-purple-600"
+            color="bg-brand-accent/10 text-brand-accent"
           />
 
         </div>
