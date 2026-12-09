@@ -166,8 +166,8 @@ return (
   <div className="flex flex-col h-screen overflow-hidden bg-[#F5F7F2]">
 
     {/* Full-width Header */}
-    <div className="px-4 sm:px-6 pt-3 sm:pt-4 shrink-0">
-      <header className="relative overflow-hidden rounded-2xl border border-emerald-100 bg-gradient-to-r from-[#E1F5EA] via-[#F0FAF4] to-white shadow-sm">
+    <div className="w-full shrink-0">
+      <header className="relative w-full overflow-hidden rounded-none border border-emerald-100 bg-gradient-to-r from-[#E1F5EA] via-[#F0FAF4] to-white shadow-sm">
 
         {/* Decorative background */}
         <div className="absolute -right-8 -top-16 w-48 h-48 rounded-full bg-[#10B981]/10 pointer-events-none" />
@@ -188,9 +188,9 @@ return (
             </button>
 
           {/* CareerCraft AI Logo */}
-<div className="w-10 h-10 bg-[#142D24] rounded-xl flex items-center justify-center shrink-0 shadow-md shadow-emerald-900/15">
-  <FileText className="w-5 h-5 text-[#34D399]" strokeWidth={2.2} />
-</div>
+           <div className="w-10 h-10 bg-[#142D24] rounded-xl flex items-center justify-center shrink-0 shadow-md shadow-emerald-900/15">
+              <FileText className="w-5 h-5 text-[#34D399]" strokeWidth={2.2} />
+           </div>
 
             {/* Brand name */}
             <div>
