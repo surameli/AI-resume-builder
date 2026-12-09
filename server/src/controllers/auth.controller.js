@@ -187,6 +187,22 @@ export const resetPassword = async (req, res, next) => {
   }
 };
 
+// ─── POST /api/auth/change-password ────────────────────────────────────────────
+
+export const changePassword = async (req, res, next) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    await authService.changePassword({
+      userId: req.user.id,
+      currentPassword,
+      newPassword,
+    });
+    return sendSuccess(res, null, 'Password changed successfully.');
+  } catch (error) {
+    next(error);
+  }
+};
+
 // ─── GET /api/auth/verify-email ───────────────────────────────────────────────
 
 export const verifyEmail = async (req, res, next) => {
