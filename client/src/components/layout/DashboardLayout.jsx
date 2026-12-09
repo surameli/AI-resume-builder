@@ -1,7 +1,7 @@
 
 /**
  * DashboardLayout — persistent shell for all authenticated pages.
- * Contains: collapsible sidebar, top navbar, main content area.
+ * Contains: separate collapsible sidebar, colored top navbar, main content.
  * Responsive: sidebar collapses to overlay on mobile.
  */
 import { useState, useEffect } from 'react';
@@ -34,7 +34,6 @@ const DashboardLayout = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Close mobile sidebar on route change
   useEffect(() => {
     setSidebarOpen(false);
   }, [location.pathname]);
@@ -45,7 +44,7 @@ const DashboardLayout = ({ children }) => {
   };
 
   const SidebarContent = () => (
-    <div className="flex flex-col h-full bg-[#142D24]">
+    <div className="flex flex-col h-full bg-[#142D24] rounded-2xl overflow-hidden">
 
       {/* Logo */}
       <div
@@ -86,10 +85,7 @@ const DashboardLayout = ({ children }) => {
             }
             title={sidebarCollapsed ? label : undefined}
           >
-            <Icon
-              className="shrink-0"
-              style={{ width: '18px', height: '18px' }}
-            />
+            <Icon className="shrink-0" style={{ width: '18px', height: '18px' }} />
 
             {!sidebarCollapsed && (
               <span className="truncate">{label}</span>
@@ -130,7 +126,6 @@ const DashboardLayout = ({ children }) => {
 
       {/* User info + logout */}
       <div className="border-t border-white/10 p-3">
-
         {!sidebarCollapsed && (
           <div className="flex items-center gap-3 px-2 py-3 mb-2 rounded-xl bg-white/5">
             <div className="w-9 h-9 rounded-full bg-[#10B981]/20 flex items-center justify-center shrink-0 overflow-hidden">
@@ -171,18 +166,18 @@ const DashboardLayout = ({ children }) => {
   );
 
   return (
-    <div className="flex h-screen overflow-hidden bg-brand-bg">
+    <div className="flex h-screen overflow-hidden bg-[#F5F7F2]">
 
       {/* Desktop sidebar */}
       <aside
-        className={`hidden lg:flex flex-col bg-[#142D24]
-          transition-all duration-200 shrink-0 relative
-          ${sidebarCollapsed ? 'w-16' : 'w-60'}`}
+        className={`hidden lg:flex flex-col shrink-0 relative p-3
+          transition-all duration-200
+          ${sidebarCollapsed ? 'w-[88px]' : 'w-[268px]'}`}
       >
         {/* Collapse toggle */}
         <button
           onClick={() => setSidebarCollapsed((v) => !v)}
-          className="absolute -right-2.5 top-20 z-20 hidden lg:flex w-6 h-6 bg-[#10B981] rounded-full items-center justify-center hover:bg-[#059669] transition-colors cursor-pointer shadow-md"
+          className="absolute -right-0.5 top-20 z-20 hidden lg:flex w-6 h-6 bg-[#10B981] rounded-full items-center justify-center hover:bg-[#059669] transition-colors cursor-pointer shadow-md"
           aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           <ChevronRight
@@ -208,11 +203,11 @@ const DashboardLayout = ({ children }) => {
             />
 
             <motion.aside
-              initial={{ x: -240 }}
+              initial={{ x: -280 }}
               animate={{ x: 0 }}
-              exit={{ x: -240 }}
+              exit={{ x: -280 }}
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              className="fixed top-0 left-0 h-full w-60 z-40 flex flex-col shadow-2xl lg:hidden"
+              className="fixed top-0 left-0 h-full w-60 z-40 flex flex-col p-3 lg:hidden"
             >
               <SidebarContent />
             </motion.aside>
@@ -223,38 +218,75 @@ const DashboardLayout = ({ children }) => {
       {/* Main area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
 
-        {/* Top navbar */}
-        <header className="bg-white border-b border-brand-border px-4 sm:px-6 h-16 flex items-center justify-between shrink-0">
+        {/* Separate top header */}
+        <div className="px-4 sm:px-6 pt-3 sm:pt-4 shrink-0">
+          <header className="relative overflow-hidden rounded-2xl border border-emerald-100 bg-gradient-to-r from-[#E1F5EA] via-[#F0FAF4] to-white shadow-sm">
 
-          {/* Mobile hamburger */}
-          <button
-            onClick={() => setSidebarOpen(true)}
-            className="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl text-brand-text hover:bg-brand-bg transition-colors"
-            aria-label="Open navigation menu"
-          >
-            <Menu className="w-5 h-5" />
-          </button>
+            {/* Decorative background shapes */}
+            <div className="absolute -right-8 -top-16 w-48 h-48 rounded-full bg-[#10B981]/10 pointer-events-none" />
+            <div className="absolute right-32 -bottom-20 w-40 h-40 rounded-full bg-[#34D399]/10 pointer-events-none" />
 
-          <div className="flex-1 lg:pl-0 pl-2" />
+            <div className="relative z-10 px-4 sm:px-6 h-[68px] flex items-center justify-between">
 
-          {/* Right side actions */}
-          <div className="flex items-center gap-3">
+              {/* Mobile hamburger */}
+              <button
+                onClick={() => setSidebarOpen(true)}
+                className="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl text-[#142D24] hover:bg-emerald-100 transition-colors"
+                aria-label="Open navigation menu"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
 
-            <div className="hidden sm:flex items-center gap-2 bg-emerald-50 border border-emerald-100 rounded-xl px-3 py-2">
-              <div className="w-6 h-6 rounded-full bg-[#10B981] flex items-center justify-center">
-                <Sparkles className="w-3.5 h-3.5 text-white" />
+              {/* Header title */}
+              <div className="hidden lg:block">
+                <p className="text-sm font-semibold text-[#142D24]">
+                  Welcome back, {user?.profile?.firstName || 'there'}!
+                </p>
+                <p className="text-xs text-[#718078] mt-0.5">
+                  Let's make progress on your career today.
+                </p>
               </div>
 
-              <span className="text-xs font-semibold text-[#142D24] capitalize">
-                {user?.subscription?.plan?.toLowerCase() ?? 'free'} plan
-              </span>
-            </div>
+              <div className="flex-1 lg:hidden" />
 
-          </div>
-        </header>
+              {/* Right side actions */}
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 bg-white/80 border border-emerald-100 rounded-xl px-3 py-2 shadow-sm">
+                  <div className="w-7 h-7 rounded-lg bg-[#10B981] flex items-center justify-center shadow-sm">
+                    <Sparkles className="w-4 h-4 text-white" />
+                  </div>
+
+                  <div>
+                    <p className="text-[10px] text-[#718078] leading-tight">
+                      Current plan
+                    </p>
+                    <span className="text-xs font-bold text-[#142D24] capitalize">
+                      {user?.subscription?.plan?.toLowerCase() ?? 'free'} plan
+                    </span>
+                  </div>
+                </div>
+
+                {/* User avatar */}
+                <div className="w-10 h-10 rounded-xl bg-[#142D24] flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
+                  {user?.profile?.photoUrl ? (
+                    <img
+                      src={user.profile.photoUrl}
+                      alt={user?.profile?.firstName || 'Profile'}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <span className="text-white text-sm font-bold">
+                      {user?.profile?.firstName?.[0] ?? user?.email?.[0]?.toUpperCase()}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </header>
+        </div>
 
         {/* Page content */}
-        <main className="flex-1 overflow-y-auto bg-[#F5F7F2]">
+        <main className="flex-1 overflow-y-auto">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
             {children}
           </div>
