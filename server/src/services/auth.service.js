@@ -315,6 +315,45 @@ export const resetPassword = async ({ token, password }) => {
   ]);
 };
 
+// ─── Change Password ──────────────────────────────────────────────────────────
+
+export const changePassword = async ({ userId, currentPassword, newPassword }) => {
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { password: true },
+  });
+
+  if (!user) {
+    const error = new Error('Account not found.');
+    error.statusCode = 404;
+    throw error;
+  }
+
+  const isValid = await bcrypt.compare(currentPassword, user.password);
+  if (!isValid) {
+    const error = new Error('Current password is incorrect.');
+    error.statusCode = 400;
+    throw error;
+  }
+
+  if (currentPassword === newPassword) {
+    const error = new Error('New password must be different from the current password.');
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const hashedPassword = await bcrypt.hash(newPassword, BCRYPT_ROUNDS);
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: userId },
+      data: { password: hashedPassword },
+    }),
+    prisma.refreshSession.deleteMany({
+      where: { userId },
+    }),
+  ]);
+};
+
 // ─── Verify Email ─────────────────────────────────────────────────────────────
 
 export const verifyEmail = async (token) => {

@@ -12,6 +12,7 @@ import {
   loginSchema,
   forgotPasswordSchema,
   resetPasswordSchema,
+  changePasswordSchema,
 } from '../validators/auth.validator.js';
 
 const router = Router();
@@ -39,5 +40,6 @@ router.post(
 
 // Protected routes
 router.get('/me', authenticate, authController.getMe);
+router.post('/change-password', authenticate, validate(changePasswordSchema), authController.changePassword);
 
 export default router;

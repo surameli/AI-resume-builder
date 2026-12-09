@@ -45,6 +45,7 @@ import ComingSoon from './pages/ComingSoon.jsx';
 import ATSChecker from './pages/ats/ATSChecker.jsx';
 import ApplicationTracker from './pages/applications/ApplicationTracker.jsx';
 import CareerAssistant from './pages/assistant/CareerAssistant.jsx';
+import Settings from './pages/settings/Settings.jsx';
 
 const App = () => {
   return (
@@ -176,7 +177,7 @@ const App = () => {
           <Route path="/settings" element={
             <ProtectedRoute>
               <DashboardLayout>
-                <ComingSoon feature="Account Settings" phase="Phase 11" />
+                <Settings />
               </DashboardLayout>
             </ProtectedRoute>
           } />

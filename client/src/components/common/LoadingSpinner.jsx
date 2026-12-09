@@ -1,3 +1,4 @@
+
 /**
  * LoadingSpinner — used for full-page loading states and button spinners.
  */
@@ -11,7 +12,7 @@ export const LoadingSpinner = ({ size = 'md', className = '' }) => {
 
   return (
     <div
-      className={`${sizes[size]} rounded-full border-brand-border border-t-brand-orange animate-spin ${className}`}
+      className={`${sizes[size]} rounded-full border-brand-border border-t-brand-accent animate-spin ${className}`}
       role="status"
       aria-label="Loading"
     />
@@ -22,6 +23,8 @@ export const LoadingSpinner = ({ size = 'md', className = '' }) => {
 export const PageLoader = () => (
   <div className="min-h-screen flex flex-col items-center justify-center bg-brand-bg gap-4">
     <LoadingSpinner size="xl" />
-    <p className="text-brand-muted text-sm animate-pulse">Loading…</p>
+    <p className="text-brand-muted text-sm animate-pulse">
+      Loading…
+    </p>
   </div>
 );
