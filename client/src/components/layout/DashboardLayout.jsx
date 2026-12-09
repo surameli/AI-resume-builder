@@ -161,19 +161,98 @@ const DashboardLayout = ({ children }) => {
     </div>
   );
 
-  return (
-    <div className="flex h-screen overflow-hidden bg-[#F5F7F2]">
+  
+return (
+  <div className="flex flex-col h-screen overflow-hidden bg-[#F5F7F2]">
 
-      {/* Desktop sidebar */}
+    {/* Full-width Header */}
+    <div className="px-4 sm:px-6 pt-3 sm:pt-4 shrink-0">
+      <header className="relative overflow-hidden rounded-2xl border border-emerald-100 bg-gradient-to-r from-[#E1F5EA] via-[#F0FAF4] to-white shadow-sm">
+
+        {/* Decorative background */}
+        <div className="absolute -right-8 -top-16 w-48 h-48 rounded-full bg-[#10B981]/10 pointer-events-none" />
+        <div className="absolute right-32 -bottom-20 w-40 h-40 rounded-full bg-[#34D399]/10 pointer-events-none" />
+
+        <div className="relative z-10 px-4 sm:px-6 h-[68px] flex items-center justify-between">
+
+          {/* Brand */}
+          <div className="flex items-center gap-3">
+
+            {/* Mobile menu */}
+            <button
+              onClick={() => setSidebarOpen(true)}
+              className="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl text-[#142D24] hover:bg-emerald-100 transition-colors"
+              aria-label="Open navigation menu"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+
+            {/* Logo */}
+            <div className="w-10 h-10 bg-[#10B981] rounded-xl flex items-center justify-center shrink-0 shadow-md">
+              <Sparkles className="w-5 h-5 text-white" />
+            </div>
+
+            {/* Brand name */}
+            <div>
+              <h1 className="text-lg font-bold tracking-tight text-[#142D24]">
+                CareerCraft <span className="text-[#10B981]">AI</span>
+              </h1>
+              <p className="text-[11px] text-[#718078]">
+                Your career, your future.
+              </p>
+            </div>
+          </div>
+
+          {/* Plan and avatar */}
+          <div className="flex items-center gap-3">
+
+            <div className="flex items-center gap-2 bg-white/80 border border-emerald-100 rounded-xl px-3 py-2 shadow-sm">
+              <div className="w-7 h-7 rounded-lg bg-[#10B981] flex items-center justify-center">
+                <Sparkles className="w-4 h-4 text-white" />
+              </div>
+
+              <div>
+                <p className="text-[10px] text-[#718078] leading-tight">
+                  Current plan
+                </p>
+                <span className="text-xs font-bold text-[#142D24] capitalize">
+                  {user?.subscription?.plan?.toLowerCase() ?? 'free'} plan
+                </span>
+              </div>
+            </div>
+
+            {/* User avatar */}
+            <div className="w-10 h-10 rounded-xl bg-[#142D24] flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
+              {user?.profile?.photoUrl ? (
+                <img
+                  src={user.profile.photoUrl}
+                  alt={user?.profile?.firstName || 'Profile'}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <span className="text-white text-sm font-bold">
+                  {user?.profile?.firstName?.[0] ?? user?.email?.[0]?.toUpperCase()}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    {/* Layout below header */}
+    <div className="flex flex-1 min-h-0 overflow-hidden">
+
+      {/* Desktop Sidebar */}
       <aside
         className={`hidden lg:flex flex-col shrink-0 relative p-3 transition-all duration-200 ${
           sidebarCollapsed ? 'w-[88px]' : 'w-[268px]'
         }`}
       >
-        {/* Collapse toggle */}
+        {/* Collapse button */}
         <button
           onClick={() => setSidebarCollapsed((v) => !v)}
-          className="absolute -right-0.5 top-20 z-20 hidden lg:flex w-6 h-6 bg-[#10B981] rounded-full items-center justify-center hover:bg-[#059669] transition-colors cursor-pointer shadow-md"
+          className="absolute -right-0.5 top-8 z-20 hidden lg:flex w-6 h-6 bg-[#10B981] rounded-full items-center justify-center hover:bg-[#059669] transition-colors shadow-md"
           aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           <ChevronRight
@@ -186,7 +265,7 @@ const DashboardLayout = ({ children }) => {
         <SidebarContent />
       </aside>
 
-      {/* Mobile sidebar overlay */}
+      {/* Mobile Sidebar */}
       <AnimatePresence>
         {sidebarOpen && (
           <>
@@ -211,94 +290,17 @@ const DashboardLayout = ({ children }) => {
         )}
       </AnimatePresence>
 
-      {/* Main area */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-
-        {/* Header with CareerCraft AI branding */}
-        <div className="px-4 sm:px-6 pt-3 sm:pt-4 shrink-0">
-          <header className="relative overflow-hidden rounded-2xl border border-emerald-100 bg-gradient-to-r from-[#E1F5EA] via-[#F0FAF4] to-white shadow-sm">
-
-            {/* Decorative background shapes */}
-            <div className="absolute -right-8 -top-16 w-48 h-48 rounded-full bg-[#10B981]/10 pointer-events-none" />
-            <div className="absolute right-32 -bottom-20 w-40 h-40 rounded-full bg-[#34D399]/10 pointer-events-none" />
-
-            <div className="relative z-10 px-4 sm:px-6 h-[68px] flex items-center justify-between">
-
-              {/* Left: Mobile menu + CareerCraft AI brand */}
-              <div className="flex items-center gap-3">
-
-                {/* Mobile hamburger */}
-                <button
-                  onClick={() => setSidebarOpen(true)}
-                  className="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl text-[#142D24] hover:bg-emerald-100 transition-colors"
-                  aria-label="Open navigation menu"
-                >
-                  <Menu className="w-5 h-5" />
-                </button>
-
-                {/* Brand logo */}
-                <div className="w-10 h-10 bg-[#10B981] rounded-xl flex items-center justify-center shrink-0 shadow-md shadow-emerald-900/10">
-                  <Sparkles className="w-5 h-5 text-white" />
-                </div>
-
-                {/* Brand name */}
-                <div>
-                  <h1 className="text-lg font-bold tracking-tight text-[#142D24]">
-                    CareerCraft <span className="text-[#10B981]">AI</span>
-                  </h1>
-                  <p className="text-[11px] text-[#718078]">
-                    Your career, your future.
-                  </p>
-                </div>
-              </div>
-
-              {/* Right: Plan and user avatar */}
-              <div className="flex items-center gap-3">
-
-                {/* Subscription plan */}
-                <div className="flex items-center gap-2 bg-white/80 border border-emerald-100 rounded-xl px-3 py-2 shadow-sm">
-                  <div className="w-7 h-7 rounded-lg bg-[#10B981] flex items-center justify-center shadow-sm">
-                    <Sparkles className="w-4 h-4 text-white" />
-                  </div>
-
-                  <div>
-                    <p className="text-[10px] text-[#718078] leading-tight">
-                      Current plan
-                    </p>
-                    <span className="text-xs font-bold text-[#142D24] capitalize">
-                      {user?.subscription?.plan?.toLowerCase() ?? 'free'} plan
-                    </span>
-                  </div>
-                </div>
-
-                {/* User avatar */}
-                <div className="w-10 h-10 rounded-xl bg-[#142D24] flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
-                  {user?.profile?.photoUrl ? (
-                    <img
-                      src={user.profile.photoUrl}
-                      alt={user?.profile?.firstName || 'Profile'}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <span className="text-white text-sm font-bold">
-                      {user?.profile?.firstName?.[0] ?? user?.email?.[0]?.toUpperCase()}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-          </header>
+      {/* Main Content */}
+      <main className="flex-1 min-w-0 min-h-0 overflow-y-auto">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+          {children}
         </div>
+      </main>
 
-        {/* Page content */}
-        <main className="flex-1 overflow-y-auto">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
-            {children}
-          </div>
-        </main>
-      </div>
     </div>
-  );
+  </div>
+);
+
 };
 
 export default DashboardLayout;
