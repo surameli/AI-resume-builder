@@ -10,31 +10,61 @@ export default {
     extend: {
       colors: {
         // CareerCraft AI — 60/30/10 Brand Palette
-        brand: {
-          // 30% — Secondary: Deep Navy
-          dark: '#101B33',
-          darker: '#0B1428',
-          navy: '#101B33',
+        // brand: {
+        //   // 30% — Secondary: Deep Navy
+        //   dark: '#101B33',
+        //   darker: '#0B1428',
+        //   navy: '#101B33',
 
-          // 10% — Accent: Electric Blue
-          accent: '#3678F6',
-          'accent-light': '#5B91FF',
-          'accent-dark': '#245DCC',
+        //   // 10% — Accent: Electric Blue
+        //   accent: '#3678F6',
+        //   'accent-light': '#5B91FF',
+        //   'accent-dark': '#245DCC',
 
-          // 60% — Primary: Soft White
-          bg: '#F5F7FC',
-          white: '#FFFFFF',
+        //   // 60% — Primary: Soft White
+        //   bg: '#F5F7FC',
+        //   white: '#FFFFFF',
 
-          // Text and supporting colors
-          text: '#101B33',
-          muted: '#64748B',
-          border: '#E2E8F0',
+        //   // Text and supporting colors
+        //   text: '#101B33',
+        //   muted: '#64748B',
+        //   border: '#E2E8F0',
 
-          // Semantic colors
-          success: '#16B88A',
-          error: '#EF4444',
-          warning: '#F59E0B',
-        },
+        //   // Semantic colors
+        //   success: '#16B88A',
+        //   error: '#EF4444',
+        //   warning: '#F59E0B',
+        // },
+
+
+
+  brand: {
+    // 30% - Deep Forest Green
+    dark: '#142D24',
+    darker: '#0D2019',
+    navy: '#142D24',
+
+    // 10% - Emerald Green
+    accent: '#10B981',
+    'accent-light': '#34D399',
+    'accent-dark': '#059669',
+
+    // 60% - Soft Natural White
+    bg: '#F5F7F2',
+    white: '#FFFFFF',
+
+    // Text and supporting colors
+    text: '#142D24',
+    muted: '#718078',
+    border: '#E1E8E1',
+
+    // Semantic colors
+    success: '#10B981',
+    error: '#EF4444',
+    warning: '#F59E0B',
+  },
+
+
       },
 
       fontFamily: {
