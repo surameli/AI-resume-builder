@@ -1,7 +1,7 @@
 
 /**
  * DashboardLayout — persistent shell for all authenticated pages.
- * Contains: separate collapsible sidebar, colored top navbar, main content.
+ * Contains: separate collapsible sidebar, branded header, main content.
  * Responsive: sidebar collapses to overlay on mobile.
  */
 import { useState, useEffect } from 'react';
@@ -30,6 +30,7 @@ const navItems = [
 const DashboardLayout = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -43,28 +44,13 @@ const DashboardLayout = ({ children }) => {
     navigate('/login', { replace: true });
   };
 
+  // Sidebar contains navigation only — no brand logo.
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-[#142D24] rounded-2xl overflow-hidden">
 
-      {/* Logo */}
-      <div
-        className={`flex items-center gap-2.5 px-4 py-5 border-b border-white/10 ${
-          sidebarCollapsed ? 'justify-center' : ''
-        }`}
-      >
-        <div className="w-9 h-9 bg-[#10B981] rounded-xl flex items-center justify-center shrink-0 shadow-lg shadow-emerald-950/20">
-          <Sparkles className="w-5 h-5 text-white" />
-        </div>
-
-        {!sidebarCollapsed && (
-          <span className="font-bold text-white text-base tracking-tight">
-            CareerCraft <span className="text-[#34D399]">AI</span>
-          </span>
-        )}
-      </div>
-
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+      <nav className="flex-1 overflow-y-auto py-5 px-3 space-y-1">
+
         {!sidebarCollapsed && (
           <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-emerald-300/50 px-3 mb-3">
             Workspace
@@ -85,7 +71,10 @@ const DashboardLayout = ({ children }) => {
             }
             title={sidebarCollapsed ? label : undefined}
           >
-            <Icon className="shrink-0" style={{ width: '18px', height: '18px' }} />
+            <Icon
+              className="shrink-0"
+              style={{ width: '18px', height: '18px' }}
+            />
 
             {!sidebarCollapsed && (
               <span className="truncate">{label}</span>
@@ -117,7 +106,10 @@ const DashboardLayout = ({ children }) => {
               }
               title={sidebarCollapsed ? 'Admin' : undefined}
             >
-              <Shield className="shrink-0" style={{ width: '18px', height: '18px' }} />
+              <Shield
+                className="shrink-0"
+                style={{ width: '18px', height: '18px' }}
+              />
               {!sidebarCollapsed && <span>Admin</span>}
             </NavLink>
           </>
@@ -126,6 +118,7 @@ const DashboardLayout = ({ children }) => {
 
       {/* User info + logout */}
       <div className="border-t border-white/10 p-3">
+
         {!sidebarCollapsed && (
           <div className="flex items-center gap-3 px-2 py-3 mb-2 rounded-xl bg-white/5">
             <div className="w-9 h-9 rounded-full bg-[#10B981]/20 flex items-center justify-center shrink-0 overflow-hidden">
@@ -158,7 +151,10 @@ const DashboardLayout = ({ children }) => {
           className="flex items-center gap-3 w-full rounded-xl px-3 py-2.5 text-sm font-medium text-emerald-50/70 hover:bg-red-500/15 hover:text-red-300 transition-all"
           title={sidebarCollapsed ? 'Sign out' : undefined}
         >
-          <LogOut style={{ width: '18px', height: '18px' }} className="shrink-0" />
+          <LogOut
+            style={{ width: '18px', height: '18px' }}
+            className="shrink-0"
+          />
           {!sidebarCollapsed && <span>Sign out</span>}
         </button>
       </div>
@@ -170,9 +166,9 @@ const DashboardLayout = ({ children }) => {
 
       {/* Desktop sidebar */}
       <aside
-        className={`hidden lg:flex flex-col shrink-0 relative p-3
-          transition-all duration-200
-          ${sidebarCollapsed ? 'w-[88px]' : 'w-[268px]'}`}
+        className={`hidden lg:flex flex-col shrink-0 relative p-3 transition-all duration-200 ${
+          sidebarCollapsed ? 'w-[88px]' : 'w-[268px]'
+        }`}
       >
         {/* Collapse toggle */}
         <button
@@ -218,7 +214,7 @@ const DashboardLayout = ({ children }) => {
       {/* Main area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
 
-        {/* Separate top header */}
+        {/* Header with CareerCraft AI branding */}
         <div className="px-4 sm:px-6 pt-3 sm:pt-4 shrink-0">
           <header className="relative overflow-hidden rounded-2xl border border-emerald-100 bg-gradient-to-r from-[#E1F5EA] via-[#F0FAF4] to-white shadow-sm">
 
@@ -228,29 +224,38 @@ const DashboardLayout = ({ children }) => {
 
             <div className="relative z-10 px-4 sm:px-6 h-[68px] flex items-center justify-between">
 
-              {/* Mobile hamburger */}
-              <button
-                onClick={() => setSidebarOpen(true)}
-                className="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl text-[#142D24] hover:bg-emerald-100 transition-colors"
-                aria-label="Open navigation menu"
-              >
-                <Menu className="w-5 h-5" />
-              </button>
+              {/* Left: Mobile menu + CareerCraft AI brand */}
+              <div className="flex items-center gap-3">
 
-              {/* Header title */}
-              <div className="hidden lg:block">
-                <p className="text-sm font-semibold text-[#142D24]">
-                  Welcome back, {user?.profile?.firstName || 'there'}!
-                </p>
-                <p className="text-xs text-[#718078] mt-0.5">
-                  Let's make progress on your career today.
-                </p>
+                {/* Mobile hamburger */}
+                <button
+                  onClick={() => setSidebarOpen(true)}
+                  className="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl text-[#142D24] hover:bg-emerald-100 transition-colors"
+                  aria-label="Open navigation menu"
+                >
+                  <Menu className="w-5 h-5" />
+                </button>
+
+                {/* Brand logo */}
+                <div className="w-10 h-10 bg-[#10B981] rounded-xl flex items-center justify-center shrink-0 shadow-md shadow-emerald-900/10">
+                  <Sparkles className="w-5 h-5 text-white" />
+                </div>
+
+                {/* Brand name */}
+                <div>
+                  <h1 className="text-lg font-bold tracking-tight text-[#142D24]">
+                    CareerCraft <span className="text-[#10B981]">AI</span>
+                  </h1>
+                  <p className="text-[11px] text-[#718078]">
+                    Your career, your future.
+                  </p>
+                </div>
               </div>
 
-              <div className="flex-1 lg:hidden" />
-
-              {/* Right side actions */}
+              {/* Right: Plan and user avatar */}
               <div className="flex items-center gap-3">
+
+                {/* Subscription plan */}
                 <div className="flex items-center gap-2 bg-white/80 border border-emerald-100 rounded-xl px-3 py-2 shadow-sm">
                   <div className="w-7 h-7 rounded-lg bg-[#10B981] flex items-center justify-center shadow-sm">
                     <Sparkles className="w-4 h-4 text-white" />
