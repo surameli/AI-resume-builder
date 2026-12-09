@@ -187,10 +187,10 @@ return (
               <Menu className="w-5 h-5" />
             </button>
 
-            {/* Logo */}
-            <div className="w-10 h-10 bg-[#10B981] rounded-xl flex items-center justify-center shrink-0 shadow-md">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
+          {/* CareerCraft AI Logo */}
+<div className="w-10 h-10 bg-[#142D24] rounded-xl flex items-center justify-center shrink-0 shadow-md shadow-emerald-900/15">
+  <FileText className="w-5 h-5 text-[#34D399]" strokeWidth={2.2} />
+</div>
 
             {/* Brand name */}
             <div>
@@ -222,7 +222,7 @@ return (
             </div>
 
             {/* User avatar */}
-            <div className="w-10 h-10 rounded-xl bg-[#142D24] flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-[#3a9473] flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
               {user?.profile?.photoUrl ? (
                 <img
                   src={user.profile.photoUrl}
