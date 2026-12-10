@@ -97,8 +97,9 @@ const Landing = () => (
         </h1>
 
         <p className="text-[#718078] text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed">
-          CareerCraft AI tailors every resume to the exact job you're applying for —
-          ATS-optimized, professionally written, and ready in minutes.
+          Turn your experience and skills into a professional resume.
+          Create tailored applications, analyze job requirements, and
+          take the next step in your career with AI.
         </p>
 
         <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
