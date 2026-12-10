@@ -47,7 +47,7 @@ export const AuthLayout = ({ children, title, subtitle }) => {
             <div>
               <p className="text-white text-sm font-medium">CareerCraft AI</p>
               <p className="text-white/70 text-xs">
-                Powered by Groq · Built for job seekers
+                AI-powered resume builder · Built for job seekers
               </p>
             </div>
           </div>
