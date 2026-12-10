@@ -146,7 +146,8 @@ const Dashboard = () => {
       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#142D24] to-[#1E4937] p-6 sm:p-8 shadow-sm">
   <div className="relative z-10">
     <h1 className="text-2xl sm:text-3xl font-bold text-white">
-      {greeting}, {firstName} 👋
+      {greeting}, {firstName} 
+      {/* 👋 */}
     </h1>
 
     <p className="text-emerald-100 text-sm mt-2">
