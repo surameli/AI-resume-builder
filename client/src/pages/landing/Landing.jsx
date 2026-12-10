@@ -208,49 +208,67 @@ const Landing = () => (
       </div>
     </section>
 
-    {/* Call to Action */}
-    <section className="px-6 py-20 sm:py-24">
-      <div className="relative overflow-hidden max-w-5xl mx-auto rounded-3xl bg-gradient-to-r from-[#142D24] to-[#1E4937] px-6 py-16 sm:px-12 text-center text-white">
+    
+{/* Call to Action */}
+<section className="bg-[#F5F7F2] px-6 py-24 sm:py-28  ">
+  <div className="max-w-5xl mx-auto text-center">
 
-        <div className="absolute -right-20 -top-24 w-72 h-72 rounded-full bg-[#10B981]/10" />
-        <div className="absolute -left-20 -bottom-28 w-72 h-72 rounded-full bg-[#34D399]/10" />
+    <span className="inline-block text-sm font-semibold tracking-widest uppercase text-[#10B981] mb-5">
+      Your next chapter starts here
+    </span>
 
-        <div className="relative z-10">
-          <Sparkles className="w-9 h-9 text-[#34D399] mx-auto mb-5" />
+    <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#142D24] mb-6">
+      Make your next career move
+      <span className="block text-[#10B981] mt-2">
+        with confidence.
+      </span>
+    </h2>
 
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-            Ready to start?
-          </h2>
+    <p className="text-[#718078] text-base sm:text-lg max-w-2xl mx-auto mb-9 leading-relaxed">
+      Build a resume that represents your skills, prepare for new opportunities,
+      and take control of your career journey.
+    </p>
 
-          <p className="text-white/65 mb-8 max-w-md mx-auto">
-            Take the next step in your career with AI-powered resume tools.
-            Free plan available. No credit card required.
-          </p>
+    <Link
+      to="/register"
+      className="inline-flex items-center justify-center gap-3 rounded-xl px-8 py-4 bg-[#10B981] text-white font-semibold hover:bg-[#059669] transition-all shadow-lg shadow-emerald-900/10 hover:-translate-y-1"
+    >
+      Get started for free
+      <ArrowRight className="w-4 h-4" />
+    </Link>
 
-          <Link
-            to="/register"
-            className="inline-flex items-center gap-2 rounded-xl px-7 py-3.5 bg-[#10B981] text-white font-semibold hover:bg-[#059669] transition-all shadow-lg"
-          >
-            Create your free account
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+    <p className="text-[#718078] text-sm mt-5">
+      Free plan available · No credit card required
+    </p>
+
+  </div>
+</section>
+
+
+ 
+{/* Footer */}
+<footer className="bg-[#142D24]  border-t border-[#E1E8E1] py-7 px-6">
+  <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+
+    {/* Brand */}
+    <Link to="/" className="flex items-center gap-2">
+      <div className="w-8 h-8 bg-[#10B981] rounded-lg flex items-center justify-center">
+        <FileText className="w-4 h-4 text-white" />
       </div>
-    </section>
 
-    {/* Footer */}
-    <footer className="bg-[#142D24] border-t border-white/10 py-8 px-6 text-center">
-      <div className="flex items-center justify-center gap-2 mb-3">
-        <Sparkles className="w-4 h-4 text-[#34D399]" />
-        <span className="font-semibold text-white">
-          CareerCraft <span className="text-[#34D399]">AI</span>
-        </span>
-      </div>
+      <span className="font-bold text-white">
+        CareerCraft <span className="text-[#10B981]">AI</span>
+      </span>
+    </Link>
 
-      <p className="text-white/40 text-sm">
-        © {new Date().getFullYear()} CareerCraft AI. All rights reserved.
-      </p>
-    </footer>
+    {/* Copyright */}
+    <p className="text-[#718078] text-sm text-center">
+      © {new Date().getFullYear()} CareerCraft AI. All rights reserved.
+    </p>
+
+  </div>
+</footer>
+
 
   </div>
 );
