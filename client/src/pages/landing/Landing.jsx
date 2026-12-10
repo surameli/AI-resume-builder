@@ -38,7 +38,7 @@ const Landing = () => (
 <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 sm:px-12 py-5 bg-[#142D24] border-b border-white/10 shadow-md">
   <Link to="/" className="flex items-center gap-2.5">
     <div className="w-9 h-9 bg-[#10B981] rounded-xl flex items-center justify-center shadow-lg">
-      <Sparkles className="w-5 h-5 text-white" />
+      <FileText className="w-5 h-5 text-white" />
     </div>
 
     <span className="font-bold text-lg text-white tracking-tight">
