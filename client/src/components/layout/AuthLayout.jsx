@@ -5,7 +5,7 @@
  */
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+import { Sparkles , FileText } from 'lucide-react';
 
 const fadeUp = {
   initial: { opacity: 0, y: 16 },
@@ -27,7 +27,7 @@ export const AuthLayout = ({ children, title, subtitle }) => {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5">
           <div className="w-9 h-9 bg-[#10B981] rounded-xl flex items-center justify-center">
-            <Sparkles className="w-5 h-5 text-white" />
+            <FileText className="w-5 h-5 text-white" />
           </div>
           <span className="text-white text-xl font-bold tracking-tight">
             CareerCraft AI
