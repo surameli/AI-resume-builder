@@ -62,36 +62,41 @@ const Landing = () => (
     </nav>
 
     {/* Hero */}
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#142D24] via-[#193B2D] to-[#0D2019] text-white">
-      
-      {/* Decorative circles */}
-      <div className="absolute -top-32 -right-24 w-96 h-96 rounded-full bg-[#10B981]/10 blur-3xl" />
-      <div className="absolute -bottom-40 -left-20 w-96 h-96 rounded-full bg-[#34D399]/10 blur-3xl" />
+   
+<section className="relative overflow-hidden bg-[#F5F7F2] text-[#142D24]">
+  {/* Soft background decoration */}
+  <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-[#10B981]/5 blur-3xl" />
+  <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-[#34D399]/10 blur-3xl" />
 
-      <div className="relative flex flex-col items-center text-center px-6 pt-24 sm:pt-32 pb-24 sm:pb-32 max-w-4xl mx-auto">
+  <div className="relative max-w-7xl mx-auto px-6 py-20 sm:py-28">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-center">
 
-        <div className="inline-flex items-center gap-2 bg-[#10B981]/15 border border-[#10B981]/30 text-[#6EE7B7] mb-7 text-sm px-4 py-2 rounded-full">
+    
+
+      {/* RIGHT SIDE — Hero content */}
+      <div className="text-center lg:text-left">
+        <div className="inline-flex items-center gap-2 bg-[#10B981]/10 border border-[#10B981]/20 text-[#059669] mb-7 text-sm px-4 py-2 rounded-full">
           <Sparkles className="w-4 h-4" />
           Powered by Groq AI
         </div>
 
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight mb-6">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-6 text-[#142D24]">
           Build resumes that
           <br />
-          <span className="text-[#34D399]">
+          <span className="text-[#10B981]">
             land interviews
           </span>
         </h1>
 
-        <p className="text-white/65 text-base sm:text-lg max-w-2xl mb-10 leading-relaxed">
+        <p className="text-[#718078] text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-9 leading-relaxed">
           CareerCraft AI tailors every resume to the exact job you're applying for —
           ATS-optimized, professionally written, and ready in minutes.
         </p>
 
-        <div className="flex flex-wrap gap-3 justify-center">
+        <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
           <Link
             to="/register"
-            className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-base font-semibold bg-[#10B981] text-white hover:bg-[#059669] shadow-lg shadow-emerald-950/30 transition-all hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-base font-semibold bg-[#10B981] text-white hover:bg-[#059669] shadow-lg shadow-emerald-900/15 transition-all hover:-translate-y-0.5"
           >
             Build my resume
             <ArrowRight className="w-4 h-4" />
@@ -99,17 +104,60 @@ const Landing = () => (
 
           <Link
             to="/login"
-            className="inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-base font-semibold border border-white/20 text-white hover:bg-white/10 transition-all"
+            className="inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-base font-semibold border border-[#E1E8E1] text-[#142D24] hover:bg-white transition-all"
           >
             Sign in
           </Link>
         </div>
 
-        <p className="text-white/40 text-xs mt-6">
+        <p className="text-[#718078] text-xs mt-6">
           Free plan available · No credit card required
         </p>
       </div>
-    </section>
+        {/* LEFT SIDE — Resume visuals */}
+      <div className="relative max-w-xl mx-auto w-full">
+        {/* Main image */}
+        <div className="relative z-10 rounded-3xl overflow-hidden shadow-xl shadow-[#142D24]/10 border border-white">
+          <img
+            src="/images/resume-hero.png"
+            alt="Professional resume template preview"
+            className="w-full h-[320px] sm:h-[430px] object-cover"
+          />
+        </div>
+
+        {/* Floating AI card */}
+        <div className="absolute -right-3 sm:-right-8 top-10 z-20 bg-white rounded-2xl shadow-lg border border-[#E1E8E1] p-4 max-w-[190px]">
+          <div className="flex items-center gap-2 mb-3">
+            <div className="w-8 h-8 rounded-lg bg-[#10B981]/10 flex items-center justify-center">
+              <Sparkles className="w-4 h-4 text-[#10B981]" />
+            </div>
+            <span className="text-sm font-semibold text-[#142D24]">AI Powered</span>
+          </div>
+          <p className="text-xs text-[#718078]">
+            Your resume is optimized for the job you want.
+          </p>
+          <div className="mt-3 h-2 rounded-full bg-[#E1E8E1] overflow-hidden">
+            <div className="w-[90%] h-full bg-[#10B981] rounded-full" />
+          </div>
+          <p className="text-xs text-[#059669] font-semibold mt-2">ATS Ready</p>
+        </div>
+
+        {/* Floating resume card */}
+        <div className="absolute -left-3 sm:-left-8 bottom-8 z-20 bg-white rounded-2xl shadow-lg border border-[#E1E8E1] p-4 flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[#142D24] flex items-center justify-center">
+            <FileText className="w-5 h-5 text-white" />
+          </div>
+          <div>
+            <p className="text-sm font-bold text-[#142D24]">Your next opportunity</p>
+            <p className="text-xs text-[#718078]">Starts with a great resume</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 
     {/* Features */}
     <section className="py-20 sm:py-24 px-6 sm:px-12 max-w-6xl mx-auto">
