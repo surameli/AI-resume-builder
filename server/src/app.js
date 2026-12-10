@@ -27,6 +27,7 @@ import templatesRoutes     from './routes/templates.routes.js';
 import coverLettersRoutes  from './routes/coverLetters.routes.js';
 import exportsRoutes       from './routes/exports.routes.js';
 import applicationsRoutes  from './routes/applications.routes.js';
+import adminRoutes         from './routes/admin.routes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -94,6 +95,7 @@ app.use('/api/templates',     templatesRoutes);
 app.use('/api/cover-letters', coverLettersRoutes);
 app.use('/api/exports',       exportsRoutes);
 app.use('/api/applications',  applicationsRoutes);
+app.use('/api/admin',         adminRoutes);
 
 // ─── 404 & Error Handlers ────────────────────────────────────────────────────
 app.use(notFoundHandler);

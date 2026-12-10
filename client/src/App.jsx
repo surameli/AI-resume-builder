@@ -46,6 +46,8 @@ import ATSChecker from './pages/ats/ATSChecker.jsx';
 import ApplicationTracker from './pages/applications/ApplicationTracker.jsx';
 import CareerAssistant from './pages/assistant/CareerAssistant.jsx';
 import Settings from './pages/settings/Settings.jsx';
+import AdminLayout from './components/layout/AdminLayout.jsx';
+import AdminOverview from './pages/admin/AdminOverview.jsx';
 
 const App = () => {
   return (
@@ -182,12 +184,17 @@ const App = () => {
             </ProtectedRoute>
           } />
 
-          {/* Admin — Phase 11 */}
+          {/* Admin — Stage 1 */}
+          <Route path="/admin" element={
+            <ProtectedRoute adminOnly>
+              <AdminLayout><AdminOverview /></AdminLayout>
+            </ProtectedRoute>
+          } />
           <Route path="/admin/*" element={
             <ProtectedRoute adminOnly>
-              <DashboardLayout>
-                <ComingSoon feature="Admin Dashboard" phase="Phase 11" />
-              </DashboardLayout>
+              <AdminLayout>
+                <ComingSoon feature="Admin management module" phase="Stage 1" />
+              </AdminLayout>
             </ProtectedRoute>
           } />
 
