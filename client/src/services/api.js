@@ -8,8 +8,10 @@
  */
 import axios from 'axios';
 
+const baseURL = import.meta.env.VITE_API_URL || '/api';
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
@@ -18,9 +20,8 @@ const api = axios.create({
 });
 
 // Separate client for refreshing tokens.
-// This prevents refresh requests from triggering the same interceptor.
 const refreshClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
@@ -47,13 +48,25 @@ api.interceptors.response.use(
       requestUrl.includes('/auth/refresh') ||
       requestUrl.includes('/auth/logout');
 
+    // Never refresh the session for authentication endpoints.
+    if (isAuthRequest) {
+      return Promise.reject(error);
+    }
+
     // Only refresh on 401.
     // Never retry the same request more than once.
     if (
       error.response.status !== 401 ||
-      originalRequest._retry ||
-      isAuthRequest
+      originalRequest._retry
     ) {
+      return Promise.reject(error);
+    }
+
+    // A guest checking their session is not an expired session.
+    // Let AuthContext handle the 401 and display the landing page.
+    const isMeRequest = requestUrl.includes('/auth/me');
+
+    if (isMeRequest) {
       return Promise.reject(error);
     }
 
@@ -71,18 +84,11 @@ api.interceptors.response.use(
 
       await refreshPromise;
 
-      // The backend sets new HTTP-only cookies.
-      // Retry the original request using those cookies.
+      // Retry the original request using the new cookies.
       return api(originalRequest);
     } catch (refreshError) {
       // Refresh failed. The session is no longer valid.
-      if (
-        typeof window !== 'undefined' &&
-        !window.location.pathname.includes('/login')
-      ) {
-        window.location.replace('/login');
-      }
-
+      // Do not force a global redirect here.
       return Promise.reject(refreshError);
     }
   }
