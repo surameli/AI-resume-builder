@@ -33,37 +33,40 @@ const Landing = () => (
   <div className="min-h-screen bg-[#F5F7F2] text-[#142D24]">
 
     {/* Navigation */}
-    <nav className="flex items-center justify-between px-6 sm:px-12 py-5 bg-[#142D24] border-b border-white/10">
-      <Link to="/" className="flex items-center gap-2.5">
-        <div className="w-9 h-9 bg-[#10B981] rounded-xl flex items-center justify-center shadow-lg">
-          <Sparkles className="w-5 h-5 text-white" />
-        </div>
+    
+{/* Navigation */}
+<nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 sm:px-12 py-5 bg-[#142D24] border-b border-white/10 shadow-md">
+  <Link to="/" className="flex items-center gap-2.5">
+    <div className="w-9 h-9 bg-[#10B981] rounded-xl flex items-center justify-center shadow-lg">
+      <Sparkles className="w-5 h-5 text-white" />
+    </div>
 
-        <span className="font-bold text-lg text-white tracking-tight">
-          CareerCraft <span className="text-[#34D399]">AI</span>
-        </span>
-      </Link>
+    <span className="font-bold text-lg text-white tracking-tight">
+      CareerCraft <span className="text-[#34D399]">AI</span>
+    </span>
+  </Link>
 
-      <div className="flex items-center gap-3">
-        <Link
-          to="/login"
-          className="text-white/70 hover:text-white text-sm font-medium transition-colors"
-        >
-          Sign in
-        </Link>
+  <div className="flex items-center gap-3">
+    <Link
+      to="/login"
+      className="text-white/70 hover:text-white text-sm font-medium transition-colors"
+    >
+      Sign in
+    </Link>
 
-        <Link
-          to="/register"
-          className="inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold bg-[#10B981] text-white hover:bg-[#059669] transition-all"
-        >
-          Get started free
-        </Link>
-      </div>
-    </nav>
+    <Link
+      to="/register"
+      className="inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold bg-[#10B981] text-white hover:bg-[#059669] transition-all"
+    >
+      Get started free
+    </Link>
+  </div>
+</nav>
+
 
     {/* Hero */}
    
-<section className="relative overflow-hidden bg-[#F5F7F2] text-[#142D24]">
+<section className="relative overflow-hidden bg-[#F5F7F2] text-[#142D24] pt-10 sm:pt-20 pb-20 sm:pb-28">
   {/* Soft background decoration */}
   <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-[#10B981]/5 blur-3xl" />
   <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-[#34D399]/10 blur-3xl" />
@@ -75,10 +78,15 @@ const Landing = () => (
 
       {/* RIGHT SIDE — Hero content */}
       <div className="text-center lg:text-left">
-        <div className="inline-flex items-center gap-2 bg-[#10B981]/10 border border-[#10B981]/20 text-[#059669] mb-7 text-sm px-4 py-2 rounded-full">
-          <Sparkles className="w-4 h-4" />
-          Powered by Groq AI
-        </div>
+        
+     <div className="flex items-center justify-center lg:justify-start gap-3 mb-7">
+     <span className="w-8 h-[2px] bg-[#10B981]"></span>
+     <span className="text-sm font-bold tracking-[0.18em] uppercase text-[#059669]">
+        AI-powered resume builder
+     </span>
+     <span className="w-8 h-[2px] bg-[#10B981]"></span>
+     </div>
+
 
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-6 text-[#142D24]">
           Build resumes that
