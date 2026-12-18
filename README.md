@@ -1,5 +1,6 @@
 # CareerCraft AI
 
+
 CareerCraft AI is an AI-powered resume builder that helps users create professional, job-specific resumes and cover letters using artificial intelligence.
 
 ## Features
