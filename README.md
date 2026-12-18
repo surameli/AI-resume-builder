@@ -88,6 +88,7 @@ npm run dev
 
 Open another terminal:
 
+
 ```bash
 cd client
 npm install
