@@ -17,6 +17,8 @@ import ResetPassword  from './pages/auth/ResetPassword.jsx';
 
 // Public pages
 import Landing from './pages/landing/Landing.jsx';
+import Terms from './pages/legal/Terms.jsx';
+
 
 // Dashboard
 import Dashboard from './pages/dashboard/Dashboard.jsx';
@@ -56,6 +58,8 @@ const App = () => {
         <Routes>
           {/* ── Public ── */}
           <Route path="/" element={<Landing />} />
+          <Route path="/terms" element={<Terms />} />
+          {/* <Route path="/privacy" element={<Privacy />} /> */}
 
           {/* ── Guest-only auth pages ── */}
           <Route path="/login"           element={<GuestOnlyRoute><Login /></GuestOnlyRoute>} />
