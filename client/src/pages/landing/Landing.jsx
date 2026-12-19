@@ -172,9 +172,13 @@ const Landing = () => (
     <section className="py-20 sm:py-24 px-6 sm:px-12 max-w-6xl mx-auto">
 
       <div className="text-center mb-14">
-        <span className="text-[#059669] text-sm font-bold uppercase tracking-widest">
-          Powerful features
-        </span>
+        <div className="flex items-center justify-center lg:justify-center gap-3 mb-7">
+     <span className="w-8 h-[2px] bg-[#10B981]"></span>
+     <span className="text-sm font-bold tracking-[0.18em] uppercase text-[#059669]">
+        Powerful features
+     </span>
+     <span className="w-8 h-[2px] bg-[#10B981]"></span>
+     </div>
 
         <h2 className="text-3xl sm:text-4xl font-bold text-[#142D24] mt-3">
           Everything you need to get hired
@@ -214,7 +218,13 @@ const Landing = () => (
   <div className="max-w-5xl mx-auto text-center">
 
     <span className="inline-block text-sm font-semibold tracking-widest uppercase text-[#10B981] mb-5">
-      Your next chapter starts here
+      <div className="flex items-center justify-center lg:justify-center gap-3 mb-7">
+     <span className="w-8 h-[2px] bg-[#10B981]"></span>
+     <span className="text-sm font-bold tracking-[0.18em] uppercase text-[#059669]">
+        Your next chapter starts here
+     </span>
+     <span className="w-8 h-[2px] bg-[#10B981]"></span>
+     </div>
     </span>
 
     <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#142D24] mb-6">
