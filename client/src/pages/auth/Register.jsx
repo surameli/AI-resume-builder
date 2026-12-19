@@ -77,7 +77,7 @@ const Register = () => {
           <FormField
             label="First name"
             name="firstName"
-            placeholder="Jane"
+            placeholder="Daniel"
             register={register}
             error={errors.firstName}
             required
@@ -86,7 +86,7 @@ const Register = () => {
           <FormField
             label="Last name"
             name="lastName"
-            placeholder="Doe"
+            placeholder="Smith"
             register={register}
             error={errors.lastName}
             required
@@ -98,7 +98,7 @@ const Register = () => {
           label="Email address"
           name="email"
           type="email"
-          placeholder="jane@example.com"
+          placeholder="Enter your email"
           register={register}
           error={errors.email}
           required
@@ -114,7 +114,7 @@ const Register = () => {
             <input
               id="password"
               type={showPassword ? 'text' : 'password'}
-              placeholder="Min. 8 chars, 1 uppercase, 1 number"
+              placeholder="Enter your password"
               autoComplete="new-password"
               aria-invalid={!!errors.password}
               className={`form-input pr-10 ${errors.password ? 'form-input-error' : ''}`}
