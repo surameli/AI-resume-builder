@@ -66,10 +66,7 @@ npm install
 Create a `.env` file inside the server folder.
 
 ```env
-PORT=5000
-DATABASE_URL="your_neon_database_url"
-JWT_SECRET="your_jwt_secret"
-GROQ_API_KEY="your_groq_api_key"
+
 # =============================================================
 # CareerCraft AI - Server Environment Variables
 # Copy this file to .env and fill in your values
