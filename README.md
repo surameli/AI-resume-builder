@@ -19,13 +19,13 @@ CareerCraft AI is an AI-powered resume builder that helps users create professio
 
 ### AI Cover Letter Generator
 
-  -Generate personalized cover letters.
+  - Generate personalized cover letters.
 
-  -Customize cover letters based on job descriptions.
+  - Customize cover letters based on job descriptions.
 
-  -Create professional application letters.
+  - Create professional application letters.
 
-  -Save and manage previously generated cover letters.
+  - Save and manage previously generated cover letters.
 
 🎯 ATS Resume Analyzer
 
