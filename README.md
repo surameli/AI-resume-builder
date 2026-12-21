@@ -27,17 +27,17 @@ CareerCraft AI is an AI-powered resume builder that helps users create professio
 
   - Save and manage previously generated cover letters.
 
-🎯 ATS Resume Analyzer
+### ATS Resume Analyzer
 
-Analyze resumes against job descriptions.
+  - Analyze resumes against job descriptions.
 
-Evaluate keyword matching.
+  - Evaluate keyword matching.
 
-Identify missing skills and keywords.
+  - Identify missing skills and keywords.
 
-Provide suggestions to improve resume quality.
+  - Provide suggestions to improve resume quality.
 
-Generate an estimated ATS compatibility score.
+  - Generate an estimated ATS compatibility score.
 
 💼 Job Application Tracker
 
