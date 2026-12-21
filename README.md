@@ -7,15 +7,15 @@ CareerCraft AI is an AI-powered resume builder that helps users create professio
 
 ### AI Resume Builder
 
-Generate professional resumes using AI.
+  - Generate professional resumes using AI.
 
-Create resumes based on personal information, skills, and work experience.
+  - Create resumes based on personal information, skills, and work experience.
 
-Customize and manage multiple resumes.
+  - Customize and manage multiple resumes.
 
-Choose from professional resume templates.
+  - Choose from professional resume templates.
 
-Export resumes in PDF and DOCX formats.
+  -Export resumes in PDF and DOCX formats.
 
 ✉️ AI Cover Letter Generator
 
@@ -244,3 +244,7 @@ CareerCraft AI aims to become an intelligent career assistant that supports user
 ## Author
 
 Surafel Melliyon
+
+
+
+
