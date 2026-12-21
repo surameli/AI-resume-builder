@@ -15,7 +15,7 @@ CareerCraft AI is an AI-powered resume builder that helps users create professio
 
   - Choose from professional resume templates.
 
-  -Export resumes in PDF and DOCX formats.
+  - Export resumes in PDF and DOCX formats.
 
 ✉️ AI Cover Letter Generator
 
