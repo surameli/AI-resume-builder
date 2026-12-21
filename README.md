@@ -39,15 +39,15 @@ CareerCraft AI is an AI-powered resume builder that helps users create professio
 
   - Generate an estimated ATS compatibility score.
 
-💼 Job Application Tracker
+### Job Application Tracker
 
-Save job opportunities.
+ - Save job opportunities.
 
-Track application progress.
+ - Track application progress.
 
-Manage application statuses.
+ - Manage application statuses.
 
-Keep your job search organized.
+ - Keep your job search organized.
 
 🤖 AI Career Assistant
 
