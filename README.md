@@ -3,18 +3,85 @@
 
 CareerCraft AI is an AI-powered resume builder that helps users create professional, job-specific resumes and cover letters using artificial intelligence.
 
-## Features
+# Key Features
 
-- User registration and login
-- Manage personal profile information
-- Create and edit resumes
-- AI-powered resume generation
-- Generate customized cover letters
-- Analyze job descriptions
-- ATS(Applicant Tracking System) resume analysis
-- Multiple resume templates
-- Export resumes as PDF and DOCX
-- Track job applications
+📄 AI Resume Builder
+
+Generate professional resumes using AI.
+
+Create resumes based on personal information, skills, and work experience.
+
+Customize and manage multiple resumes.
+
+Choose from professional resume templates.
+
+Export resumes in PDF and DOCX formats.
+
+✉️ AI Cover Letter Generator
+
+Generate personalized cover letters.
+
+Customize cover letters based on job descriptions.
+
+Create professional application letters.
+
+Save and manage previously generated cover letters.
+
+🎯 ATS Resume Analyzer
+
+Analyze resumes against job descriptions.
+
+Evaluate keyword matching.
+
+Identify missing skills and keywords.
+
+Provide suggestions to improve resume quality.
+
+Generate an estimated ATS compatibility score.
+
+💼 Job Application Tracker
+
+Save job opportunities.
+
+Track application progress.
+
+Manage application statuses.
+
+Keep your job search organized.
+
+🤖 AI Career Assistant
+
+Get AI-powered career guidance.
+
+Receive job-search recommendations.
+
+Prepare for job interviews.
+
+Get assistance with professional development.
+
+👤 User Dashboard
+
+Manage personal profile information.
+
+Store education and work experience.
+
+Manage skills and projects.
+
+Access saved resumes and cover letters.
+
+View career-related activities.
+
+🔐 Authentication & Security
+
+User registration and login.
+
+Secure authentication using JWT.
+
+HTTP-only authentication cookies.
+
+Access and refresh token management.
+
+Protected routes and user-specific data.
 
 ## Project Goal
 
