@@ -71,17 +71,17 @@ CareerCraft AI is an AI-powered resume builder that helps users create professio
 
  - View career-related activities.
 
-🔐 Authentication & Security
+### Authentication & Security
 
-User registration and login.
+ - User registration and login.
 
-Secure authentication using JWT.
+ - Secure authentication using JWT.
 
-HTTP-only authentication cookies.
+ - HTTP-only authentication cookies.
 
-Access and refresh token management.
+ - Access and refresh token management.
 
-Protected routes and user-specific data.
+ - Protected routes and user-specific data.
 
 ## Project Goal
 
