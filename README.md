@@ -49,27 +49,27 @@ CareerCraft AI is an AI-powered resume builder that helps users create professio
 
  - Keep your job search organized.
 
-🤖 AI Career Assistant
+### AI Career Assistant
 
-Get AI-powered career guidance.
+ - Get AI-powered career guidance.
 
-Receive job-search recommendations.
+ - Receive job-search recommendations.
 
-Prepare for job interviews.
+ - Prepare for job interviews.
 
-Get assistance with professional development.
+ - Get assistance with professional development.
 
-👤 User Dashboard
+### User Dashboard
 
-Manage personal profile information.
+ - Manage personal profile information.
 
-Store education and work experience.
+ - Store education and work experience.
 
-Manage skills and projects.
+ - Manage skills and projects.
 
-Access saved resumes and cover letters.
+ - Access saved resumes and cover letters.
 
-View career-related activities.
+ - View career-related activities.
 
 🔐 Authentication & Security
 
