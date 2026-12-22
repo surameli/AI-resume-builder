@@ -146,31 +146,90 @@ const SkillsSection = ({ skills, template, accentColor }) => {
   );
 };
 
+
 // ─── Projects section ────────────────────────────────────────────────────────────
 
 const ProjectsSection = ({ projects, template, accentColor }) => {
   if (!projects?.length) return null;
+
+  const getProjectUrl = (url) => {
+    if (!url?.trim()) return null;
+
+    const trimmedUrl = url.trim();
+
+    return /^https?:\/\//i.test(trimmedUrl)
+      ? trimmedUrl
+      : `https://${trimmedUrl}`;
+  };
+
   return (
     <div>
-      <SectionTitle template={template} accentColor={accentColor}>Projects</SectionTitle>
+      <SectionTitle template={template} accentColor={accentColor}>
+        Projects
+      </SectionTitle>
+
       <div className="space-y-2">
-        {projects.map((p, i) => (
-          <div key={i}>
-            <p className="font-semibold text-sm">{p.name}</p>
-            {p.description && <p className="text-xs text-gray-600 mt-0.5">{p.description}</p>}
-            {p.technologies?.length > 0 && (
-              <div className="flex flex-wrap gap-1 mt-1">
-                {p.technologies.map((t, j) => (
-                  <span key={j} className="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">{t}</span>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
+        {projects.map((p, i) => {
+          const projectUrl = getProjectUrl(p.url);
+
+          return (
+            <div key={i}>
+              {/* Project Name */}
+              {projectUrl ? (
+                <a
+                  href={projectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-sm text-gray-800 hover:text-gray-900"
+                >
+                  {p.name || 'Untitled Project'}
+                </a>
+              ) : (
+                <p className="font-semibold text-sm">
+                  {p.name}
+                </p>
+              )}
+
+              {/* Description */}
+              {p.description && (
+                <p className="text-xs text-gray-600 mt-0.5">
+                  {p.description}
+                </p>
+              )}
+
+              {/* Technologies */}
+              {p.technologies?.length > 0 && (
+                <div className="flex flex-wrap gap-1 mt-1">
+                  {p.technologies.map((t, j) => (
+                    <span
+                      key={j}
+                      className="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-600"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* Project Link */}
+              {projectUrl && (
+                <a
+                  href={projectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block text-xs text-gray-600 hover:text-gray-900 hover:text-ellipsis mt-1"
+                >
+                  View Project ↗
+                </a>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
 };
+
 
 // ─── Certifications section ──────────────────────────────────────────────────────
 
