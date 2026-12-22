@@ -746,7 +746,7 @@ const AdminResumes = () => {
       {/* DETAIL LOADING */}
       {detailLoading && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/30">
-          <div className="rounded-2xl bg-white p-6 shadow-modal">
+          <div className="rounded-2xl bg-white p-6 shadow-modal items-center justify-center">
             <LoadingSpinner size="lg" />
             <p className="mt-3 text-sm text-brand-muted">
               Loading resume details...
