@@ -23,3 +23,12 @@ export const updateAdminUserStatus = (id, isSuspended) =>
 
 export const deleteAdminUser = (id) =>
   api.delete(`/admin/users/${id}`);
+
+export const getAdminResumes = (params) =>
+  api.get('/admin/resumes', { params });
+
+export const getAdminResume = (id) =>
+  api.get(`/admin/resumes/${id}`);
+
+export const deleteAdminResume = (id) =>
+  api.delete(`/admin/resumes/${id}`);

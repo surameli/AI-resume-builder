@@ -11,6 +11,9 @@ import {
   updateAdminUserRole,
   updateAdminUserStatus,
   deleteAdminUser,
+  getAdminResumes,
+  getAdminResume,
+  deleteAdminResume,
 } from '../controllers/admin.controller.js';
 
 const router = Router();
@@ -25,5 +28,8 @@ router.get('/users/:id', getAdminUser);
 router.patch('/users/:id/role', validate(z.object({ role: z.enum(['USER', 'ADMIN']) })), updateAdminUserRole);
 router.patch('/users/:id/status', validate(z.object({ isSuspended: z.boolean() })), updateAdminUserStatus);
 router.delete('/users/:id', deleteAdminUser);
+router.get('/resumes', getAdminResumes);
+router.get('/resumes/:id', getAdminResume);
+router.delete('/resumes/:id', deleteAdminResume);
 
 export default router;
