@@ -1,49 +1,66 @@
-/**
- * AuthContext
- * Provides authentication state and actions to the entire app.
- * - On mount, fetches the current user from /api/auth/me (uses cookie).
- * - Exposes: user, isLoading, isAuthenticated, login, logout, register, updateUser.
- */
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+} from 'react';
+
 import * as authService from '../services/auth.service.js';
 
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [isLoading, setIsLoading] = useState(true); // true until first /me check completes
+  const [isLoading, setIsLoading] = useState(true);
 
-  // ─── Check existing session on mount ──────────────────────────────────────
+  // Fetch the latest user information from the backend
+  const refreshUser = useCallback(async () => {
+    try {
+      const { data } = await authService.getMe();
+      const latestUser = data.data.user;
+
+      setUser(latestUser);
+
+      return latestUser;
+    } catch (error) {
+      console.error('Failed to refresh user:', error);
+      throw error;
+    }
+  }, []);
+
+  // Check existing session
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const { data } = await authService.getMe();
-        setUser(data.data.user);
+        await refreshUser();
       } catch {
-        // No valid session — that's fine, user is a guest
         setUser(null);
       } finally {
         setIsLoading(false);
       }
     };
+
     checkAuth();
-  }, []);
+  }, [refreshUser]);
 
-  // ─── Actions ──────────────────────────────────────────────────────────────
-
+  // Login
   const login = useCallback(async (credentials) => {
     const { data } = await authService.login(credentials);
-    // Fetch full user profile after login
-    const meRes = await authService.getMe();
-    setUser(meRes.data.data.user);
-    return data;
-  }, []);
 
+    await refreshUser();
+
+    return data;
+  }, [refreshUser]);
+
+  // Register
   const register = useCallback(async (userData) => {
     const { data } = await authService.register(userData);
     return data;
   }, []);
 
+  // Logout
   const logout = useCallback(async () => {
     try {
       await authService.logout();
@@ -52,9 +69,22 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
-  /** Used after profile updates so the header/nav reflects changes immediately */
+  // Update user locally
   const updateUser = useCallback((updates) => {
-    setUser((prev) => (prev ? { ...prev, ...updates } : prev));
+    setUser((prev) => {
+      if (!prev) return prev;
+
+      return {
+        ...prev,
+        ...updates,
+        profile: updates.profile
+          ? {
+              ...prev.profile,
+              ...updates.profile,
+            }
+          : prev.profile,
+      };
+    });
   }, []);
 
   const value = {
@@ -65,17 +95,23 @@ export const AuthProvider = ({ children }) => {
     logout,
     register,
     updateUser,
+    refreshUser,
   };
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
+  );
 };
 
-/** Hook to consume auth context in any component */
 export const useAuth = () => {
   const ctx = useContext(AuthContext);
+
   if (!ctx) {
     throw new Error('useAuth must be used inside <AuthProvider>');
   }
+
   return ctx;
 };
 
