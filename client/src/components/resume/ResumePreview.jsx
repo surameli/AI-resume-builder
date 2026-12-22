@@ -280,16 +280,82 @@ const ResumeHeader = ({ profile, content, template, accentColor }) => {
 
 // ─── Contact Info ────────────────────────────────────────────────────────────────
 
+
+const normalizeUrl = (url) => {
+  if (!url) return '';
+
+  const trimmed = url.trim();
+
+  if (!trimmed) return '';
+
+  return /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
+};
+
 const ContactInfo = ({ profile, centered }) => (
-  <div className={`text-xs text-gray-500 mt-2 flex flex-wrap gap-x-3 gap-y-0.5 ${centered ? 'justify-center' : ''}`}>
-    {profile?.email && <span>{profile.email}</span>}
-    {profile?.phone && <span>{profile.phone}</span>}
-    {profile?.location && <span>{profile.location}</span>}
-    {profile?.linkedinUrl && <span>LinkedIn</span>}
-    {profile?.githubUrl && <span>GitHub</span>}
-    {profile?.portfolioUrl && <span>Portfolio</span>}
+  <div
+    className={`text-xs text-gray-500 mt-2 flex flex-wrap gap-x-3 gap-y-1 ${
+      centered ? 'justify-center' : ''
+    }`}
+  >
+    {profile?.email && (
+      <a
+        href={`mailto:${profile.email}`}
+        className="hover:underline"
+      >
+        {profile.email}
+      </a>
+    )}
+
+    {profile?.phone && (
+      <a
+        href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`}
+        className="hover:underline"
+      >
+        {profile.phone}
+      </a>
+    )}
+
+    {profile?.location && (
+      <span>{profile.location}</span>
+    )}
+
+    {profile?.linkedinUrl && (
+      <a
+        href={normalizeUrl(profile.linkedinUrl)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:underline"
+      >
+        LinkedIn
+      </a>
+    )}
+
+    {profile?.githubUrl && (
+      <a
+        href={normalizeUrl(profile.githubUrl)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:underline"
+      >
+        GitHub
+      </a>
+    )}
+
+    {profile?.portfolioUrl && (
+      <a
+        href={normalizeUrl(profile.portfolioUrl)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:underline"
+      >
+        Portfolio
+      </a>
+    )}
   </div>
 );
+
 
 // ─── Main ResumePreview component ─────────────────────────────────────────────────
 
