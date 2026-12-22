@@ -44,13 +44,15 @@ import CoverLetterCreate  from './pages/cover-letters/CoverLetterCreate.jsx';
 import CoverLetterEditor  from './pages/cover-letters/CoverLetterEditor.jsx';
 
 // Placeholder pages for phases 7-12
-import ComingSoon from './pages/ComingSoon.jsx';
 import ATSChecker from './pages/ats/ATSChecker.jsx';
 import ApplicationTracker from './pages/applications/ApplicationTracker.jsx';
 import CareerAssistant from './pages/assistant/CareerAssistant.jsx';
 import Settings from './pages/settings/Settings.jsx';
 import AdminLayout from './components/layout/AdminLayout.jsx';
 import AdminOverview from './pages/admin/AdminOverview.jsx';
+import AdminModulePlaceholder from './pages/admin/AdminModulePlaceholder.jsx';
+import AdminUsers from './pages/admin/AdminUsers.jsx';
+import AdminResumes from './pages/admin/AdminResumes.jsx';
 
 const App = () => {
   return (
@@ -195,10 +197,20 @@ const App = () => {
               <AdminLayout><AdminOverview /></AdminLayout>
             </ProtectedRoute>
           } />
+          <Route path="/admin/users" element={
+            <ProtectedRoute adminOnly>
+              <AdminLayout><AdminUsers /></AdminLayout>
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/resumes" element={
+            <ProtectedRoute adminOnly>
+              <AdminLayout><AdminResumes /></AdminLayout>
+            </ProtectedRoute>
+          } />
           <Route path="/admin/*" element={
             <ProtectedRoute adminOnly>
               <AdminLayout>
-                <ComingSoon feature="Admin management module" phase="Stage 1" />
+                <AdminModulePlaceholder />
               </AdminLayout>
             </ProtectedRoute>
           } />

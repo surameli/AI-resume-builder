@@ -8,3 +8,27 @@ export const getAdminAnalytics = (range = '30d') =>
 
 export const getAdminActivity = (limit = 20) =>
   api.get('/admin/activity', { params: { limit } });
+
+export const getAdminUsers = (params) =>
+  api.get('/admin/users', { params });
+
+export const getAdminUser = (id) =>
+  api.get(`/admin/users/${id}`);
+
+export const updateAdminUserRole = (id, role) =>
+  api.patch(`/admin/users/${id}/role`, { role });
+
+export const updateAdminUserStatus = (id, isSuspended) =>
+  api.patch(`/admin/users/${id}/status`, { isSuspended });
+
+export const deleteAdminUser = (id) =>
+  api.delete(`/admin/users/${id}`);
+
+export const getAdminResumes = (params) =>
+  api.get('/admin/resumes', { params });
+
+export const getAdminResume = (id) =>
+  api.get(`/admin/resumes/${id}`);
+
+export const deleteAdminResume = (id) =>
+  api.delete(`/admin/resumes/${id}`);

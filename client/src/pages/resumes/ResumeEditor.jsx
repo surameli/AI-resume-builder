@@ -85,7 +85,7 @@ const ResumeEditor = () => {
   const [restoreLoading,   setRestoreLoading]   = useState(false);
   const [improvingSection, setImprovingSection] = useState(null);
   const [downloading,      setDownloading]      = useState(null); // 'pdf' | 'docx' | null
-
+  const [newSkill, setNewSkill] = useState('');
   // ── Undo/redo ──────────────────────────────────────────────────────────────
   const [undoStack, setUndoStack] = useState([]);
   const [redoStack, setRedoStack] = useState([]);
@@ -417,46 +417,124 @@ const ResumeEditor = () => {
           )}
 
           {/* ── Skills ──────────────────────────────────────────────────────────── */}
-          {activeTab === 'skills' && (
-            <div className="card p-4 space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-brand-text">Skills</h3>
-                <div className="flex gap-1">
-                  <button onClick={() => moveSection('skills', 'up')} className="btn-ghost btn-sm"><ChevronUp className="w-3.5 h-3.5" /></button>
-                  <button onClick={() => moveSection('skills', 'down')} className="btn-ghost btn-sm"><ChevronDown className="w-3.5 h-3.5" /></button>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {(content?.skills ?? []).map((skill, idx) => (
-                  <span key={idx} className="badge badge-blue flex items-center gap-1.5 pr-1">
-                    <input
-                      value={skill}
-                      onChange={(e) => {
-                        const next = [...(content?.skills ?? [])];
-                        next[idx] = e.target.value;
-                        updateContent(prev => ({ ...prev, skills: next }));
-                      }}
-                      className="bg-transparent border-none outline-none text-xs w-20"
-                    />
-                    <button onClick={() => updateContent(prev => ({ ...prev, skills: (prev.skills ?? []).filter((_, i) => i !== idx) }))}>
-                      <X className="w-3 h-3" />
-                    </button>
-                  </span>
-                ))}
-                <input
-                  placeholder="+ Add skill"
-                  className="border border-dashed border-brand-border rounded-full px-3 py-0.5 text-xs w-24 focus:outline-none focus:ring-2 focus:ring-brand-orange"
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && e.target.value.trim()) {
-                      updateContent(prev => ({ ...prev, skills: [...(prev.skills ?? []), e.target.value.trim()] }));
-                      e.target.value = '';
-                    }
-                  }}
-                />
-              </div>
-              <p className="form-hint">Press Enter to add a skill. Click the × to remove one.</p>
-            </div>
-          )}
+          
+{activeTab === 'skills' && (
+  <div className="card p-4 space-y-3">
+    {/* Header */}
+    <div className="flex items-center justify-between">
+      <h3 className="text-sm font-semibold text-brand-text">
+        Skills
+      </h3>
+
+      <div className="flex gap-1">
+        <button
+          onClick={() => moveSection('skills', 'up')}
+          className="btn-ghost btn-sm"
+        >
+          <ChevronUp className="w-3.5 h-3.5" />
+        </button>
+
+        <button
+          onClick={() => moveSection('skills', 'down')}
+          className="btn-ghost btn-sm"
+        >
+          <ChevronDown className="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </div>
+
+    {/* Existing Skills */}
+    <div className="flex flex-wrap gap-2">
+      {(content?.skills ?? []).map((skill, idx) => (
+        <span
+          key={idx}
+          className="badge badge-blue flex items-center gap-1.5 pr-1"
+        >
+          <input
+            value={skill}
+            onChange={(e) => {
+              const next = [...(content?.skills ?? [])];
+              next[idx] = e.target.value;
+
+              updateContent(prev => ({
+                ...prev,
+                skills: next,
+              }));
+            }}
+            className="bg-transparent border-none outline-none text-xs w-20"
+          />
+
+          <button
+            type="button"
+            onClick={() => {
+              updateContent(prev => ({
+                ...prev,
+                skills: (prev.skills ?? []).filter(
+                  (_, i) => i !== idx
+                ),
+              }));
+            }}
+            className="hover:text-red-500"
+          >
+            <X className="w-3 h-3" />
+          </button>
+        </span>
+      ))}
+    </div>
+
+    {/* Add Skill */}
+    <div className="flex gap-2">
+      <input
+        type="text"
+        placeholder="Enter a skill..."
+        value={newSkill}
+        onChange={(e) => setNewSkill(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+
+            const skill = newSkill.trim();
+
+            if (!skill) return;
+
+            updateContent(prev => ({
+              ...prev,
+              skills: [...(prev.skills ?? []), skill],
+            }));
+
+            setNewSkill('');
+          }
+        }}
+        className="flex-1 min-w-0 border border-brand-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange"
+      />
+
+      <button
+        type="button"
+        disabled={!newSkill.trim()}
+        onClick={() => {
+          const skill = newSkill.trim();
+
+          if (!skill) return;
+
+          updateContent(prev => ({
+            ...prev,
+            skills: [...(prev.skills ?? []), skill],
+          }));
+
+          setNewSkill('');
+        }}
+        className="btn-primary btn-sm disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        + Add
+      </button>
+    </div>
+
+    <p className="form-hint">
+      Press Enter or click Add to add a skill. Click × to remove one.
+    </p>
+  </div>
+)}
+
 
           {/* ── Experience ──────────────────────────────────────────────────────── */}
           {activeTab === 'experiences' && (
@@ -624,37 +702,124 @@ const ResumeEditor = () => {
           )}
 
           {/* ── Projects ────────────────────────────────────────────────────────── */}
-          {activeTab === 'projects' && (
-            <div className="card p-4 space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-brand-text">Projects</h3>
-                <div className="flex gap-1">
-                  <button onClick={() => moveSection('projects', 'up')} className="btn-ghost btn-sm"><ChevronUp className="w-3.5 h-3.5" /></button>
-                  <button onClick={() => moveSection('projects', 'down')} className="btn-ghost btn-sm"><ChevronDown className="w-3.5 h-3.5" /></button>
-                </div>
-              </div>
-              {(content?.projects ?? []).map((p, idx) => (
-                <div key={idx} className="border border-brand-border rounded-xl p-3 space-y-2">
-                  <div className="flex items-center gap-2">
-                    <input value={p.name ?? ''} placeholder="Project name"
-                      onChange={(e) => updateContent(prev => { const n = [...(prev.projects ?? [])]; n[idx] = { ...n[idx], name: e.target.value }; return { ...prev, projects: n }; })}
-                      className="form-input text-sm py-1.5 font-medium flex-1" />
-                    <button onClick={() => updateContent(prev => ({ ...prev, projects: (prev.projects ?? []).filter((_, i) => i !== idx) }))}
-                      className="p-1.5 rounded-lg text-brand-muted hover:text-red-500 hover:bg-red-50 shrink-0">
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                  <textarea value={p.description ?? ''} rows={2} placeholder="Description"
-                    onChange={(e) => updateContent(prev => { const n = [...(prev.projects ?? [])]; n[idx] = { ...n[idx], description: e.target.value }; return { ...prev, projects: n }; })}
-                    className="form-input text-sm py-1.5 resize-none" />
-                </div>
-              ))}
-              <button onClick={() => updateContent(prev => ({ ...prev, projects: [...(prev?.projects ?? []), { name: '', description: '' }] }))}
-                className="btn-secondary btn-sm w-full flex items-center justify-center gap-1.5">
-                <Plus className="w-3.5 h-3.5" /> Add project
-              </button>
-            </div>
-          )}
+          
+{activeTab === 'projects' && (
+  <div className="card p-4 space-y-3">
+    <div className="flex items-center justify-between">
+      <h3 className="text-sm font-semibold text-brand-text">Projects</h3>
+
+      <div className="flex gap-1">
+        <button
+          onClick={() => moveSection('projects', 'up')}
+          className="btn-ghost btn-sm"
+        >
+          <ChevronUp className="w-3.5 h-3.5" />
+        </button>
+
+        <button
+          onClick={() => moveSection('projects', 'down')}
+          className="btn-ghost btn-sm"
+        >
+          <ChevronDown className="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </div>
+
+    {(content?.projects ?? []).map((p, idx) => (
+      <div
+        key={idx}
+        className="border border-brand-border rounded-xl p-3 space-y-2"
+      >
+        {/* Project Name */}
+        <div className="flex items-center gap-2">
+          <input
+            value={p.name ?? ''}
+            placeholder="Project name"
+            onChange={(e) =>
+              updateContent(prev => {
+                const projects = [...(prev.projects ?? [])];
+                projects[idx] = {
+                  ...projects[idx],
+                  name: e.target.value,
+                };
+                return { ...prev, projects };
+              })
+            }
+            className="form-input text-sm py-1.5 font-medium flex-1"
+          />
+
+          <button
+            onClick={() =>
+              updateContent(prev => ({
+                ...prev,
+                projects: (prev.projects ?? []).filter(
+                  (_, i) => i !== idx
+                ),
+              }))
+            }
+            className="p-1.5 rounded-lg text-brand-muted hover:text-red-500 hover:bg-red-50 shrink-0"
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* Project Description */}
+        <textarea
+          value={p.description ?? ''}
+          rows={2}
+          placeholder="Project description"
+          onChange={(e) =>
+            updateContent(prev => {
+              const projects = [...(prev.projects ?? [])];
+              projects[idx] = {
+                ...projects[idx],
+                description: e.target.value,
+              };
+              return { ...prev, projects };
+            })
+          }
+          className="form-input text-sm py-1.5 resize-none"
+        />
+
+        {/* Project URL */}
+        <input
+          type="url"
+          value={p.url ?? ''}
+          placeholder="Project URL (https://example.com)"
+          onChange={(e) =>
+            updateContent(prev => {
+              const projects = [...(prev.projects ?? [])];
+              projects[idx] = {
+                ...projects[idx],
+                url: e.target.value,
+              };
+              return { ...prev, projects };
+            })
+          }
+          className="form-input text-sm py-1.5"
+        />
+      </div>
+    ))}
+
+    {/* Add Project */}
+    <button
+      onClick={() =>
+        updateContent(prev => ({
+          ...prev,
+          projects: [
+            ...(prev?.projects ?? []),
+            { name: '', description: '', url: '' },
+          ],
+        }))
+      }
+      className="btn-secondary btn-sm w-full flex items-center justify-center gap-1.5"
+    >
+      <Plus className="w-3.5 h-3.5" />
+      Add project
+    </button>
+  </div>
+)}
+
 
           {/* ── Certifications ──────────────────────────────────────────────────── */}
           {activeTab === 'certifications' && (

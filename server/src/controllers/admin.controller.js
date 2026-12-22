@@ -322,3 +322,341 @@ export const getAdminActivity = async (req, res, next) => {
     next(error);
   }
 };
+
+const userListSelect = {
+  id: true,
+  email: true,
+  role: true,
+  isSuspended: true,
+  isEmailVerified: true,
+  createdAt: true,
+  profile: {
+    select: {
+      firstName: true,
+      lastName: true,
+      professionalTitle: true,
+    },
+  },
+  subscription: {
+    select: {
+      plan: true,
+      status: true,
+    },
+  },
+  _count: {
+    select: {
+      resumes: true,
+      aiUsage: true,
+    },
+  },
+};
+
+export const getAdminUsers = async (req, res, next) => {
+  try {
+    const page = Math.max(Number(req.query.page) || 1, 1);
+    const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 100);
+    const search = String(req.query.search || '').trim();
+    const role = String(req.query.role || '');
+    const status = String(req.query.status || '');
+    const sort = String(req.query.sort || 'createdAt-desc');
+
+    const where = {};
+    if (search) {
+      where.OR = [
+        { email: { contains: search, mode: 'insensitive' } },
+        { profile: { is: { firstName: { contains: search, mode: 'insensitive' } } } },
+        { profile: { is: { lastName: { contains: search, mode: 'insensitive' } } } },
+      ];
+    }
+    if (role === 'USER' || role === 'ADMIN') where.role = role;
+    if (status === 'ACTIVE') where.isSuspended = false;
+    if (status === 'SUSPENDED') where.isSuspended = true;
+
+    const [direction, field] = sort === 'createdAt-asc'
+      ? ['asc', 'createdAt']
+      : ['desc', 'createdAt'];
+
+    const [users, total] = await Promise.all([
+      prisma.user.findMany({
+        where,
+        select: userListSelect,
+        orderBy: { [field]: direction },
+        skip: (page - 1) * limit,
+        take: limit,
+      }),
+      prisma.user.count({ where }),
+    ]);
+
+    return sendSuccess(res, {
+      users,
+      pagination: {
+        page,
+        limit,
+        total,
+        pages: Math.ceil(total / limit),
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAdminUser = async (req, res, next) => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { id: req.params.id },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        isSuspended: true,
+        isEmailVerified: true,
+        createdAt: true,
+        updatedAt: true,
+        profile: true,
+        subscription: true,
+        _count: {
+          select: {
+            resumes: true,
+            coverLetters: true,
+            applications: true,
+            aiUsage: true,
+          },
+        },
+      },
+    });
+    if (!user) return res.status(404).json({ success: false, message: 'User not found.' });
+
+    const [successfulAiRequests, failedAiRequests, aiUsageByAction] = await Promise.all([
+      prisma.aIUsage.count({ where: { userId: user.id, success: true } }),
+      prisma.aIUsage.count({ where: { userId: user.id, success: false } }),
+      prisma.aIUsage.groupBy({
+        by: ['action'],
+        where: { userId: user.id },
+        _count: { action: true },
+      }),
+    ]);
+
+    return sendSuccess(res, {
+      user,
+      aiUsage: {
+        successfulRequests: successfulAiRequests,
+        failedRequests: failedAiRequests,
+        byFeature: aiUsageByAction.map((item) => ({
+          action: item.action,
+          count: item._count.action,
+        })),
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const ensureNotLastAdminRemoval = async (targetId, nextRole) => {
+  const target = await prisma.user.findUnique({
+    where: { id: targetId },
+    select: { id: true, role: true },
+  });
+  if (!target) return { error: 'User not found.', status: 404 };
+  if (target.role === 'ADMIN' && nextRole !== 'ADMIN') {
+    const adminCount = await prisma.user.count({ where: { role: 'ADMIN' } });
+    if (adminCount <= 1) return { error: 'Cannot remove the last administrator.', status: 400 };
+  }
+  return { target };
+};
+
+export const updateAdminUserRole = async (req, res, next) => {
+  try {
+    const check = await ensureNotLastAdminRemoval(req.params.id, req.body.role);
+    if (check.error) return res.status(check.status).json({ success: false, message: check.error });
+
+    if (req.params.id === req.user.id && req.body.role !== 'ADMIN') {
+      const adminCount = await prisma.user.count({ where: { role: 'ADMIN' } });
+      if (adminCount <= 1) {
+        return res.status(400).json({ success: false, message: 'Cannot remove your own last administrator access.' });
+      }
+    }
+
+    const user = await prisma.user.update({
+      where: { id: req.params.id },
+      data: { role: req.body.role },
+      select: { id: true, email: true, role: true },
+    });
+    console.log(`ADMIN_AUDIT role_changed admin=${req.user.id} target=${user.id} role=${user.role}`);
+    return sendSuccess(res, { user }, 'User role updated.');
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateAdminUserStatus = async (req, res, next) => {
+  try {
+    if (req.params.id === req.user.id) {
+      return res.status(400).json({ success: false, message: 'You cannot change your own account status.' });
+    }
+    const user = await prisma.user.update({
+      where: { id: req.params.id },
+      data: { isSuspended: req.body.isSuspended },
+      select: { id: true, email: true, isSuspended: true },
+    });
+    console.log(`ADMIN_AUDIT status_changed admin=${req.user.id} target=${user.id} suspended=${user.isSuspended}`);
+    return sendSuccess(res, { user }, user.isSuspended ? 'User suspended.' : 'User reactivated.');
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteAdminUser = async (req, res, next) => {
+  try {
+    if (req.params.id === req.user.id) {
+      return res.status(400).json({ success: false, message: 'You cannot delete your own account.' });
+    }
+    const target = await prisma.user.findUnique({
+      where: { id: req.params.id },
+      select: { id: true, role: true },
+    });
+    if (!target) return res.status(404).json({ success: false, message: 'User not found.' });
+    if (target.role === 'ADMIN') {
+      const adminCount = await prisma.user.count({ where: { role: 'ADMIN' } });
+      if (adminCount <= 1) {
+        return res.status(400).json({ success: false, message: 'Cannot delete the last administrator.' });
+      }
+    }
+    await prisma.user.delete({ where: { id: req.params.id } });
+    console.log(`ADMIN_AUDIT user_deleted admin=${req.user.id} target=${req.params.id}`);
+    return sendSuccess(res, null, 'User deleted.');
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAdminResumes = async (req, res, next) => {
+  try {
+    const page = Math.max(Number(req.query.page) || 1, 1);
+    const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 100);
+    const search = String(req.query.search || '').trim();
+    const templateId = String(req.query.templateId || '');
+    const visibility = String(req.query.visibility || '');
+    const from = req.query.from ? new Date(String(req.query.from)) : null;
+    const to = req.query.to ? new Date(String(req.query.to)) : null;
+
+    const where = {};
+    if (search) {
+      where.OR = [
+        { title: { contains: search, mode: 'insensitive' } },
+        { user: { is: { email: { contains: search, mode: 'insensitive' } } } },
+        { user: { is: { profile: { is: { firstName: { contains: search, mode: 'insensitive' } } } } } },
+        { user: { is: { profile: { is: { lastName: { contains: search, mode: 'insensitive' } } } } } },
+      ];
+    }
+    if (templateId) where.templateId = templateId;
+    if (visibility === 'PUBLIC') where.isPublic = true;
+    if (visibility === 'PRIVATE') where.isPublic = false;
+    if ((from && !Number.isNaN(from.getTime())) || (to && !Number.isNaN(to.getTime()))) {
+      where.createdAt = {};
+      if (from && !Number.isNaN(from.getTime())) where.createdAt.gte = from;
+      if (to && !Number.isNaN(to.getTime())) {
+        const end = new Date(to);
+        end.setHours(23, 59, 59, 999);
+        where.createdAt.lte = end;
+      }
+    }
+
+    const [resumes, total, templates] = await Promise.all([
+      prisma.resume.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+        skip: (page - 1) * limit,
+        take: limit,
+        select: {
+          id: true,
+          title: true,
+          isPublic: true,
+          language: true,
+          tone: true,
+          createdAt: true,
+          updatedAt: true,
+          template: { select: { id: true, name: true, category: true } },
+          user: {
+            select: {
+              id: true,
+              email: true,
+              profile: { select: { firstName: true, lastName: true } },
+            },
+          },
+        },
+      }),
+      prisma.resume.count({ where }),
+      prisma.template.findMany({
+        orderBy: { name: 'asc' },
+        select: { id: true, name: true, category: true },
+      }),
+    ]);
+
+    return sendSuccess(res, {
+      resumes,
+      templates,
+      pagination: { page, limit, total, pages: Math.ceil(total / limit) },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAdminResume = async (req, res, next) => {
+  try {
+    const resume = await prisma.resume.findUnique({
+      where: { id: req.params.id },
+      select: {
+        id: true,
+        title: true,
+        content: true,
+        settings: true,
+        language: true,
+        tone: true,
+        isPublic: true,
+        createdAt: true,
+        updatedAt: true,
+        template: { select: { id: true, name: true, category: true, description: true } },
+        jobDescription: { select: { id: true, title: true, company: true, createdAt: true } },
+        user: {
+          select: {
+            id: true,
+            email: true,
+            role: true,
+            isSuspended: true,
+            profile: {
+              select: {
+                firstName: true,
+                lastName: true,
+                professionalTitle: true,
+              },
+            },
+          },
+        },
+        _count: { select: { versions: true, atsAnalyses: true, applications: true } },
+      },
+    });
+    if (!resume) return res.status(404).json({ success: false, message: 'Resume not found.' });
+    return sendSuccess(res, { resume });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteAdminResume = async (req, res, next) => {
+  try {
+    const resume = await prisma.resume.findUnique({
+      where: { id: req.params.id },
+      select: { id: true, title: true },
+    });
+    if (!resume) return res.status(404).json({ success: false, message: 'Resume not found.' });
+
+    await prisma.resume.delete({ where: { id: req.params.id } });
+    console.log(`ADMIN_AUDIT resume_deleted admin=${req.user.id} resume=${resume.id}`);
+    return sendSuccess(res, null, 'Resume deleted.');
+  } catch (error) {
+    next(error);
+  }
+};

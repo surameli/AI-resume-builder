@@ -146,31 +146,90 @@ const SkillsSection = ({ skills, template, accentColor }) => {
   );
 };
 
+
 // ─── Projects section ────────────────────────────────────────────────────────────
 
 const ProjectsSection = ({ projects, template, accentColor }) => {
   if (!projects?.length) return null;
+
+  const getProjectUrl = (url) => {
+    if (!url?.trim()) return null;
+
+    const trimmedUrl = url.trim();
+
+    return /^https?:\/\//i.test(trimmedUrl)
+      ? trimmedUrl
+      : `https://${trimmedUrl}`;
+  };
+
   return (
     <div>
-      <SectionTitle template={template} accentColor={accentColor}>Projects</SectionTitle>
+      <SectionTitle template={template} accentColor={accentColor}>
+        Projects
+      </SectionTitle>
+
       <div className="space-y-2">
-        {projects.map((p, i) => (
-          <div key={i}>
-            <p className="font-semibold text-sm">{p.name}</p>
-            {p.description && <p className="text-xs text-gray-600 mt-0.5">{p.description}</p>}
-            {p.technologies?.length > 0 && (
-              <div className="flex flex-wrap gap-1 mt-1">
-                {p.technologies.map((t, j) => (
-                  <span key={j} className="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">{t}</span>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
+        {projects.map((p, i) => {
+          const projectUrl = getProjectUrl(p.url);
+
+          return (
+            <div key={i}>
+              {/* Project Name */}
+              {projectUrl ? (
+                <a
+                  href={projectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-sm text-gray-800 hover:text-gray-900"
+                >
+                  {p.name || 'Untitled Project'}
+                </a>
+              ) : (
+                <p className="font-semibold text-sm">
+                  {p.name}
+                </p>
+              )}
+
+              {/* Description */}
+              {p.description && (
+                <p className="text-xs text-gray-600 mt-0.5">
+                  {p.description}
+                </p>
+              )}
+
+              {/* Technologies */}
+              {p.technologies?.length > 0 && (
+                <div className="flex flex-wrap gap-1 mt-1">
+                  {p.technologies.map((t, j) => (
+                    <span
+                      key={j}
+                      className="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-600"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              {/* Project Link */}
+              {projectUrl && (
+                <a
+                  href={projectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block text-xs text-gray-600 hover:text-gray-900 hover:text-ellipsis mt-1"
+                >
+                  View Project ↗
+                </a>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );
 };
+
 
 // ─── Certifications section ──────────────────────────────────────────────────────
 
@@ -280,16 +339,82 @@ const ResumeHeader = ({ profile, content, template, accentColor }) => {
 
 // ─── Contact Info ────────────────────────────────────────────────────────────────
 
+
+const normalizeUrl = (url) => {
+  if (!url) return '';
+
+  const trimmed = url.trim();
+
+  if (!trimmed) return '';
+
+  return /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
+};
+
 const ContactInfo = ({ profile, centered }) => (
-  <div className={`text-xs text-gray-500 mt-2 flex flex-wrap gap-x-3 gap-y-0.5 ${centered ? 'justify-center' : ''}`}>
-    {profile?.email && <span>{profile.email}</span>}
-    {profile?.phone && <span>{profile.phone}</span>}
-    {profile?.location && <span>{profile.location}</span>}
-    {profile?.linkedinUrl && <span>LinkedIn</span>}
-    {profile?.githubUrl && <span>GitHub</span>}
-    {profile?.portfolioUrl && <span>Portfolio</span>}
+  <div
+    className={`text-xs text-gray-500 mt-2 flex flex-wrap gap-x-3 gap-y-1 ${
+      centered ? 'justify-center' : ''
+    }`}
+  >
+    {profile?.email && (
+      <a
+        href={`mailto:${profile.email}`}
+        className="hover:underline"
+      >
+        {profile.email}
+      </a>
+    )}
+
+    {profile?.phone && (
+      <a
+        href={`tel:${profile.phone.replace(/[^\d+]/g, '')}`}
+        className="hover:underline"
+      >
+        {profile.phone}
+      </a>
+    )}
+
+    {profile?.location && (
+      <span>{profile.location}</span>
+    )}
+
+    {profile?.linkedinUrl && (
+      <a
+        href={normalizeUrl(profile.linkedinUrl)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:underline"
+      >
+        LinkedIn
+      </a>
+    )}
+
+    {profile?.githubUrl && (
+      <a
+        href={normalizeUrl(profile.githubUrl)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:underline"
+      >
+        GitHub
+      </a>
+    )}
+
+    {profile?.portfolioUrl && (
+      <a
+        href={normalizeUrl(profile.portfolioUrl)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="hover:underline"
+      >
+        Portfolio
+      </a>
+    )}
   </div>
 );
+
 
 // ─── Main ResumePreview component ─────────────────────────────────────────────────
 
