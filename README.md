@@ -93,6 +93,15 @@ Users can create a personal profile containing their education, work experience,
 
 By analyzing job descriptions, the AI system helps users identify important requirements, match relevant skills, improve resume content, and generate customized cover letters.
 
+| Layer      | Technology                                       |
+|------------|--------------------------------------------------|
+| Frontend   | React 18, Vite 5, Tailwind CSS 3, React Router 6 |
+| Backend    | Node.js, Express 4, Prisma ORM, PostgreSQL        |
+| Auth       | JWT (HTTP-only cookies), bcryptjs                 |
+| AI         | Groq API (Phase 4+)                               |
+| Exports    | Puppeteer (PDF), docx package (DOCX) (Phase 7+)  |
+| Testing    | Jest + Supertest (backend), Vitest (frontend)     |
+
 
 ## Tech Stack
 
