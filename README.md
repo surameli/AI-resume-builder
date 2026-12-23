@@ -93,6 +93,9 @@ Users can create a personal profile containing their education, work experience,
 
 By analyzing job descriptions, the AI system helps users identify important requirements, match relevant skills, improve resume content, and generate customized cover letters.
 
+
+## Tech Stack
+
 | Layer      | Technology                                       |
 |------------|--------------------------------------------------|
 | Frontend   | React 18, Vite 5, Tailwind CSS 3, React Router 6 |
