@@ -17,6 +17,9 @@ import {
   getAdminCoverLetters,
   getAdminCoverLetter,
   deleteAdminCoverLetter,
+  getAdminJobs,
+  getAdminJob,
+  deleteAdminJob,
 } from '../controllers/admin.controller.js';
 
 const router = Router();
@@ -37,5 +40,8 @@ router.delete('/resumes/:id', deleteAdminResume);
 router.get('/cover-letters', getAdminCoverLetters);
 router.get('/cover-letters/:id', getAdminCoverLetter);
 router.delete('/cover-letters/:id', deleteAdminCoverLetter);
+router.get('/jobs', getAdminJobs);
+router.get('/jobs/:id', getAdminJob);
+router.delete('/jobs/:id', deleteAdminJob);
 
 export default router;

@@ -773,3 +773,118 @@ export const deleteAdminCoverLetter = async (req, res, next) => {
     next(error);
   }
 };
+
+export const getAdminJobs = async (req, res, next) => {
+  try {
+    const page = Math.max(Number(req.query.page) || 1, 1);
+    const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 100);
+    const search = String(req.query.search || '').trim();
+    const analyzed = String(req.query.analyzed || '');
+    const from = req.query.from ? new Date(String(req.query.from)) : null;
+    const to = req.query.to ? new Date(String(req.query.to)) : null;
+
+    const where = {};
+    if (search) {
+      where.OR = [
+        { title: { contains: search, mode: 'insensitive' } },
+        { company: { contains: search, mode: 'insensitive' } },
+        { user: { is: { email: { contains: search, mode: 'insensitive' } } } },
+        { user: { is: { profile: { is: { firstName: { contains: search, mode: 'insensitive' } } } } } },
+        { user: { is: { profile: { is: { lastName: { contains: search, mode: 'insensitive' } } } } } },
+      ];
+    }
+    if (analyzed === 'ANALYZED') where.isAnalyzed = true;
+    if (analyzed === 'NOT_ANALYZED') where.isAnalyzed = false;
+    if ((from && !Number.isNaN(from.getTime())) || (to && !Number.isNaN(to.getTime()))) {
+      where.createdAt = {};
+      if (from && !Number.isNaN(from.getTime())) where.createdAt.gte = from;
+      if (to && !Number.isNaN(to.getTime())) {
+        const end = new Date(to);
+        end.setHours(23, 59, 59, 999);
+        where.createdAt.lte = end;
+      }
+    }
+
+    const [jobs, total] = await Promise.all([
+      prisma.jobDescription.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+        skip: (page - 1) * limit,
+        take: limit,
+        select: {
+          id: true,
+          title: true,
+          company: true,
+          isAnalyzed: true,
+          createdAt: true,
+          updatedAt: true,
+          user: {
+            select: {
+              id: true,
+              email: true,
+              profile: { select: { firstName: true, lastName: true } },
+            },
+          },
+        },
+      }),
+      prisma.jobDescription.count({ where }),
+    ]);
+
+    return sendSuccess(res, {
+      jobs,
+      pagination: { page, limit, total, pages: Math.ceil(total / limit) },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAdminJob = async (req, res, next) => {
+  try {
+    const job = await prisma.jobDescription.findUnique({
+      where: { id: req.params.id },
+      select: {
+        id: true,
+        title: true,
+        company: true,
+        rawText: true,
+        extractedData: true,
+        isAnalyzed: true,
+        createdAt: true,
+        updatedAt: true,
+        user: {
+          select: {
+            id: true,
+            email: true,
+            role: true,
+            isSuspended: true,
+            profile: { select: { firstName: true, lastName: true, professionalTitle: true } },
+          },
+        },
+        _count: {
+          select: { resumes: true, coverLetters: true, applications: true, atsAnalyses: true },
+        },
+      },
+    });
+    if (!job) return res.status(404).json({ success: false, message: 'Job description not found.' });
+    return sendSuccess(res, { job });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteAdminJob = async (req, res, next) => {
+  try {
+    const job = await prisma.jobDescription.findUnique({
+      where: { id: req.params.id },
+      select: { id: true, title: true },
+    });
+    if (!job) return res.status(404).json({ success: false, message: 'Job description not found.' });
+
+    await prisma.jobDescription.delete({ where: { id: req.params.id } });
+    console.log(`ADMIN_AUDIT job_deleted admin=${req.user.id} job=${job.id}`);
+    return sendSuccess(res, null, 'Job description deleted.');
+  } catch (error) {
+    next(error);
+  }
+};
