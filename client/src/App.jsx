@@ -53,6 +53,7 @@ import AdminOverview from './pages/admin/AdminOverview.jsx';
 import AdminModulePlaceholder from './pages/admin/AdminModulePlaceholder.jsx';
 import AdminUsers from './pages/admin/AdminUsers.jsx';
 import AdminResumes from './pages/admin/AdminResumes.jsx';
+import AdminCoverLetters from './pages/admin/AdminCoverLetters.jsx';
 
 const App = () => {
   return (
@@ -205,6 +206,11 @@ const App = () => {
           <Route path="/admin/resumes" element={
             <ProtectedRoute adminOnly>
               <AdminLayout><AdminResumes /></AdminLayout>
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/cover-letters" element={
+            <ProtectedRoute adminOnly>
+              <AdminLayout><AdminCoverLetters /></AdminLayout>
             </ProtectedRoute>
           } />
           <Route path="/admin/*" element={

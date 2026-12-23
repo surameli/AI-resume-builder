@@ -32,3 +32,12 @@ export const getAdminResume = (id) =>
 
 export const deleteAdminResume = (id) =>
   api.delete(`/admin/resumes/${id}`);
+
+export const getAdminCoverLetters = (params) =>
+  api.get('/admin/cover-letters', { params });
+
+export const getAdminCoverLetter = (id) =>
+  api.get(`/admin/cover-letters/${id}`);
+
+export const deleteAdminCoverLetter = (id) =>
+  api.delete(`/admin/cover-letters/${id}`);

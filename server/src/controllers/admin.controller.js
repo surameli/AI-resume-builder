@@ -660,3 +660,116 @@ export const deleteAdminResume = async (req, res, next) => {
     next(error);
   }
 };
+
+export const getAdminCoverLetters = async (req, res, next) => {
+  try {
+    const page = Math.max(Number(req.query.page) || 1, 1);
+    const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 100);
+    const search = String(req.query.search || '').trim();
+    const tone = String(req.query.tone || '');
+    const from = req.query.from ? new Date(String(req.query.from)) : null;
+    const to = req.query.to ? new Date(String(req.query.to)) : null;
+
+    const where = {};
+    if (search) {
+      where.OR = [
+        { title: { contains: search, mode: 'insensitive' } },
+        { jobDescription: { is: { title: { contains: search, mode: 'insensitive' } } } },
+        { jobDescription: { is: { company: { contains: search, mode: 'insensitive' } } } },
+        { user: { is: { email: { contains: search, mode: 'insensitive' } } } },
+        { user: { is: { profile: { is: { firstName: { contains: search, mode: 'insensitive' } } } } } },
+        { user: { is: { profile: { is: { lastName: { contains: search, mode: 'insensitive' } } } } } },
+      ];
+    }
+    if (tone) where.tone = tone;
+    if ((from && !Number.isNaN(from.getTime())) || (to && !Number.isNaN(to.getTime()))) {
+      where.createdAt = {};
+      if (from && !Number.isNaN(from.getTime())) where.createdAt.gte = from;
+      if (to && !Number.isNaN(to.getTime())) {
+        const end = new Date(to);
+        end.setHours(23, 59, 59, 999);
+        where.createdAt.lte = end;
+      }
+    }
+
+    const [coverLetters, total] = await Promise.all([
+      prisma.coverLetter.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+        skip: (page - 1) * limit,
+        take: limit,
+        select: {
+          id: true,
+          title: true,
+          tone: true,
+          createdAt: true,
+          updatedAt: true,
+          jobDescription: { select: { id: true, title: true, company: true } },
+          user: {
+            select: {
+              id: true,
+              email: true,
+              profile: { select: { firstName: true, lastName: true } },
+            },
+          },
+        },
+      }),
+      prisma.coverLetter.count({ where }),
+    ]);
+
+    return sendSuccess(res, {
+      coverLetters,
+      pagination: { page, limit, total, pages: Math.ceil(total / limit) },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAdminCoverLetter = async (req, res, next) => {
+  try {
+    const coverLetter = await prisma.coverLetter.findUnique({
+      where: { id: req.params.id },
+      select: {
+        id: true,
+        title: true,
+        content: true,
+        tone: true,
+        createdAt: true,
+        updatedAt: true,
+        resume: { select: { id: true, title: true } },
+        jobDescription: { select: { id: true, title: true, company: true } },
+        user: {
+          select: {
+            id: true,
+            email: true,
+            role: true,
+            isSuspended: true,
+            profile: { select: { firstName: true, lastName: true, professionalTitle: true } },
+          },
+        },
+        _count: { select: { applications: true } },
+      },
+    });
+    if (!coverLetter) return res.status(404).json({ success: false, message: 'Cover letter not found.' });
+    return sendSuccess(res, { coverLetter });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteAdminCoverLetter = async (req, res, next) => {
+  try {
+    const coverLetter = await prisma.coverLetter.findUnique({
+      where: { id: req.params.id },
+      select: { id: true, title: true },
+    });
+    if (!coverLetter) return res.status(404).json({ success: false, message: 'Cover letter not found.' });
+
+    await prisma.coverLetter.delete({ where: { id: req.params.id } });
+    console.log(`ADMIN_AUDIT cover_letter_deleted admin=${req.user.id} coverLetter=${coverLetter.id}`);
+    return sendSuccess(res, null, 'Cover letter deleted.');
+  } catch (error) {
+    next(error);
+  }
+};
