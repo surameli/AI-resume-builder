@@ -106,7 +106,7 @@ By analyzing job descriptions, the AI system helps users identify important requ
 | Testing    | Jest + Supertest (backend), Vitest (frontend)     |
 
 
-## Tech Stack
+<!-- ## Tech Stack
 
 **Frontend**
 - React
@@ -121,7 +121,7 @@ By analyzing job descriptions, the AI system helps users identify important requ
 - JWT Authentication
 
 **AI Integration**
-- Groq API
+- Groq API -->
 
 ## Project Structure
 
