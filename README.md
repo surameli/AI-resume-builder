@@ -89,7 +89,7 @@ The main goal of CareerCraft AI is to simplify and improve the job application p
 
 Many job seekers struggle to write effective resumes, highlight their skills, describe their work experience, and customize their applications for different job opportunities. CareerCraft AI aims to solve these challenges by providing an intelligent platform that makes resume creation easier, faster, and more effective.
 
-Users can create a personal profile containing their education, work experience, technical skills, projects, and certifications. Instead of entering the same information repeatedly, they can save their information once and reuse it to generate multiple tailored resumes for different job opportunities.
+<!-- Users can create a personal profile containing their education, work experience, technical skills, projects, and certifications. Instead of entering the same information repeatedly, they can save their information once and reuse it to generate multiple tailored resumes for different job opportunities. -->
 <!-- 
 By analyzing job descriptions, the AI system helps users identify important requirements, match relevant skills, improve resume content, and generate customized cover letters. -->
 
