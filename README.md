@@ -83,7 +83,7 @@ CareerCraft AI is an AI-powered resume builder that helps users create professio
 
  - Protected routes and user-specific data.
 
-## Project Goal
+<!-- ## Project Goal -->
 <!-- 
 The main goal of CareerCraft AI is to simplify and improve the job application process by helping users create professional, personalized, and ATS-friendly resumes using artificial intelligence. -->
 
