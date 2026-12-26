@@ -32,3 +32,36 @@ export const getAdminResume = (id) =>
 
 export const deleteAdminResume = (id) =>
   api.delete(`/admin/resumes/${id}`);
+
+export const getAdminCoverLetters = (params) =>
+  api.get('/admin/cover-letters', { params });
+
+export const getAdminCoverLetter = (id) =>
+  api.get(`/admin/cover-letters/${id}`);
+
+export const deleteAdminCoverLetter = (id) =>
+  api.delete(`/admin/cover-letters/${id}`);
+
+export const getAdminJobs = (params) =>
+  api.get('/admin/jobs', { params });
+
+export const getAdminJob = (id) =>
+  api.get(`/admin/jobs/${id}`);
+
+export const deleteAdminJob = (id) =>
+  api.delete(`/admin/jobs/${id}`);
+
+export const getAdminTemplates = (params) =>
+  api.get('/admin/templates', { params });
+
+export const getAdminTemplate = (id) =>
+  api.get(`/admin/templates/${id}`);
+
+export const createAdminTemplate = (payload) =>
+  api.post('/admin/templates', payload);
+
+export const updateAdminTemplate = (id, payload) =>
+  api.put(`/admin/templates/${id}`, payload);
+
+export const deleteAdminTemplate = (id) =>
+  api.delete(`/admin/templates/${id}`);

@@ -660,3 +660,378 @@ export const deleteAdminResume = async (req, res, next) => {
     next(error);
   }
 };
+
+export const getAdminCoverLetters = async (req, res, next) => {
+  try {
+    const page = Math.max(Number(req.query.page) || 1, 1);
+    const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 100);
+    const search = String(req.query.search || '').trim();
+    const tone = String(req.query.tone || '');
+    const from = req.query.from ? new Date(String(req.query.from)) : null;
+    const to = req.query.to ? new Date(String(req.query.to)) : null;
+
+    const where = {};
+    if (search) {
+      where.OR = [
+        { title: { contains: search, mode: 'insensitive' } },
+        { jobDescription: { is: { title: { contains: search, mode: 'insensitive' } } } },
+        { jobDescription: { is: { company: { contains: search, mode: 'insensitive' } } } },
+        { user: { is: { email: { contains: search, mode: 'insensitive' } } } },
+        { user: { is: { profile: { is: { firstName: { contains: search, mode: 'insensitive' } } } } } },
+        { user: { is: { profile: { is: { lastName: { contains: search, mode: 'insensitive' } } } } } },
+      ];
+    }
+    if (tone) where.tone = tone;
+    if ((from && !Number.isNaN(from.getTime())) || (to && !Number.isNaN(to.getTime()))) {
+      where.createdAt = {};
+      if (from && !Number.isNaN(from.getTime())) where.createdAt.gte = from;
+      if (to && !Number.isNaN(to.getTime())) {
+        const end = new Date(to);
+        end.setHours(23, 59, 59, 999);
+        where.createdAt.lte = end;
+      }
+    }
+
+    const [coverLetters, total] = await Promise.all([
+      prisma.coverLetter.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+        skip: (page - 1) * limit,
+        take: limit,
+        select: {
+          id: true,
+          title: true,
+          tone: true,
+          createdAt: true,
+          updatedAt: true,
+          jobDescription: { select: { id: true, title: true, company: true } },
+          user: {
+            select: {
+              id: true,
+              email: true,
+              profile: { select: { firstName: true, lastName: true } },
+            },
+          },
+        },
+      }),
+      prisma.coverLetter.count({ where }),
+    ]);
+
+    return sendSuccess(res, {
+      coverLetters,
+      pagination: { page, limit, total, pages: Math.ceil(total / limit) },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAdminCoverLetter = async (req, res, next) => {
+  try {
+    const coverLetter = await prisma.coverLetter.findUnique({
+      where: { id: req.params.id },
+      select: {
+        id: true,
+        title: true,
+        content: true,
+        tone: true,
+        createdAt: true,
+        updatedAt: true,
+        resume: { select: { id: true, title: true } },
+        jobDescription: { select: { id: true, title: true, company: true } },
+        user: {
+          select: {
+            id: true,
+            email: true,
+            role: true,
+            isSuspended: true,
+            profile: { select: { firstName: true, lastName: true, professionalTitle: true } },
+          },
+        },
+        _count: { select: { applications: true } },
+      },
+    });
+    if (!coverLetter) return res.status(404).json({ success: false, message: 'Cover letter not found.' });
+    return sendSuccess(res, { coverLetter });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteAdminCoverLetter = async (req, res, next) => {
+  try {
+    const coverLetter = await prisma.coverLetter.findUnique({
+      where: { id: req.params.id },
+      select: { id: true, title: true },
+    });
+    if (!coverLetter) return res.status(404).json({ success: false, message: 'Cover letter not found.' });
+
+    await prisma.coverLetter.delete({ where: { id: req.params.id } });
+    console.log(`ADMIN_AUDIT cover_letter_deleted admin=${req.user.id} coverLetter=${coverLetter.id}`);
+    return sendSuccess(res, null, 'Cover letter deleted.');
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAdminJobs = async (req, res, next) => {
+  try {
+    const page = Math.max(Number(req.query.page) || 1, 1);
+    const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 100);
+    const search = String(req.query.search || '').trim();
+    const analyzed = String(req.query.analyzed || '');
+    const from = req.query.from ? new Date(String(req.query.from)) : null;
+    const to = req.query.to ? new Date(String(req.query.to)) : null;
+
+    const where = {};
+    if (search) {
+      where.OR = [
+        { title: { contains: search, mode: 'insensitive' } },
+        { company: { contains: search, mode: 'insensitive' } },
+        { user: { is: { email: { contains: search, mode: 'insensitive' } } } },
+        { user: { is: { profile: { is: { firstName: { contains: search, mode: 'insensitive' } } } } } },
+        { user: { is: { profile: { is: { lastName: { contains: search, mode: 'insensitive' } } } } } },
+      ];
+    }
+    if (analyzed === 'ANALYZED') where.isAnalyzed = true;
+    if (analyzed === 'NOT_ANALYZED') where.isAnalyzed = false;
+    if ((from && !Number.isNaN(from.getTime())) || (to && !Number.isNaN(to.getTime()))) {
+      where.createdAt = {};
+      if (from && !Number.isNaN(from.getTime())) where.createdAt.gte = from;
+      if (to && !Number.isNaN(to.getTime())) {
+        const end = new Date(to);
+        end.setHours(23, 59, 59, 999);
+        where.createdAt.lte = end;
+      }
+    }
+
+    const [jobs, total] = await Promise.all([
+      prisma.jobDescription.findMany({
+        where,
+        orderBy: { createdAt: 'desc' },
+        skip: (page - 1) * limit,
+        take: limit,
+        select: {
+          id: true,
+          title: true,
+          company: true,
+          isAnalyzed: true,
+          createdAt: true,
+          updatedAt: true,
+          user: {
+            select: {
+              id: true,
+              email: true,
+              profile: { select: { firstName: true, lastName: true } },
+            },
+          },
+        },
+      }),
+      prisma.jobDescription.count({ where }),
+    ]);
+
+    return sendSuccess(res, {
+      jobs,
+      pagination: { page, limit, total, pages: Math.ceil(total / limit) },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAdminJob = async (req, res, next) => {
+  try {
+    const job = await prisma.jobDescription.findUnique({
+      where: { id: req.params.id },
+      select: {
+        id: true,
+        title: true,
+        company: true,
+        rawText: true,
+        extractedData: true,
+        isAnalyzed: true,
+        createdAt: true,
+        updatedAt: true,
+        user: {
+          select: {
+            id: true,
+            email: true,
+            role: true,
+            isSuspended: true,
+            profile: { select: { firstName: true, lastName: true, professionalTitle: true } },
+          },
+        },
+        _count: {
+          select: { resumes: true, coverLetters: true, applications: true, atsAnalyses: true },
+        },
+      },
+    });
+    if (!job) return res.status(404).json({ success: false, message: 'Job description not found.' });
+    return sendSuccess(res, { job });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteAdminJob = async (req, res, next) => {
+  try {
+    const job = await prisma.jobDescription.findUnique({
+      where: { id: req.params.id },
+      select: { id: true, title: true },
+    });
+    if (!job) return res.status(404).json({ success: false, message: 'Job description not found.' });
+
+    await prisma.jobDescription.delete({ where: { id: req.params.id } });
+    console.log(`ADMIN_AUDIT job_deleted admin=${req.user.id} job=${job.id}`);
+    return sendSuccess(res, null, 'Job description deleted.');
+  } catch (error) {
+    next(error);
+  }
+};
+
+const makeSlug = (value) =>
+  value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+export const getAdminTemplates = async (req, res, next) => {
+  try {
+    const page = Math.max(Number(req.query.page) || 1, 1);
+    const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 100);
+    const search = String(req.query.search || '').trim();
+    const category = String(req.query.category || '');
+    const access = String(req.query.access || '');
+    const status = String(req.query.status || '');
+
+    const where = {};
+    if (search) {
+      where.OR = [
+        { name: { contains: search, mode: 'insensitive' } },
+        { slug: { contains: search, mode: 'insensitive' } },
+        { description: { contains: search, mode: 'insensitive' } },
+      ];
+    }
+    if (category) where.category = category;
+    if (access === 'PREMIUM') where.isPremium = true;
+    if (access === 'FREE') where.isPremium = false;
+    if (status === 'ACTIVE') where.isActive = true;
+    if (status === 'INACTIVE') where.isActive = false;
+
+    const [templates, total, categories] = await Promise.all([
+      prisma.template.findMany({
+        where,
+        orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
+        skip: (page - 1) * limit,
+        take: limit,
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          category: true,
+          description: true,
+          previewUrl: true,
+          configuration: true,
+          isActive: true,
+          isPremium: true,
+          displayOrder: true,
+          createdAt: true,
+          updatedAt: true,
+          _count: { select: { resumes: true } },
+        },
+      }),
+      prisma.template.count({ where }),
+      prisma.template.findMany({
+        distinct: ['category'],
+        select: { category: true },
+        orderBy: { category: 'asc' },
+      }),
+    ]);
+
+    return sendSuccess(res, {
+      templates,
+      categories: categories.map((item) => item.category),
+      pagination: { page, limit, total, pages: Math.ceil(total / limit) },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAdminTemplate = async (req, res, next) => {
+  try {
+    const template = await prisma.template.findUnique({
+      where: { id: req.params.id },
+      include: { _count: { select: { resumes: true } } },
+    });
+    if (!template) return res.status(404).json({ success: false, message: 'Template not found.' });
+    return sendSuccess(res, { template });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const createAdminTemplate = async (req, res, next) => {
+  try {
+    const slug = makeSlug(req.body.slug || req.body.name);
+    if (!slug) return res.status(400).json({ success: false, message: 'A valid slug could not be generated.' });
+    const template = await prisma.template.create({
+      data: {
+        name: req.body.name,
+        slug,
+        category: req.body.category,
+        description: req.body.description || null,
+        previewUrl: req.body.previewUrl || null,
+        configuration: req.body.configuration || null,
+        isPremium: req.body.isPremium ?? false,
+        isActive: req.body.isActive ?? true,
+        displayOrder: req.body.displayOrder ?? 0,
+      },
+    });
+    console.log(`ADMIN_AUDIT template_created admin=${req.user.id} template=${template.id}`);
+    return sendSuccess(res, { template }, 'Template created.', 201);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateAdminTemplate = async (req, res, next) => {
+  try {
+    const data = { ...req.body };
+    if (data.slug !== undefined) data.slug = makeSlug(data.slug);
+    if (data.name !== undefined && data.slug === undefined) {
+      const existing = await prisma.template.findUnique({
+        where: { id: req.params.id },
+        select: { slug: true },
+      });
+      if (!existing) return res.status(404).json({ success: false, message: 'Template not found.' });
+    }
+    if (data.slug === '') return res.status(400).json({ success: false, message: 'A valid slug is required.' });
+
+    const template = await prisma.template.update({
+      where: { id: req.params.id },
+      data,
+    });
+    console.log(`ADMIN_AUDIT template_updated admin=${req.user.id} template=${template.id}`);
+    return sendSuccess(res, { template }, 'Template updated.');
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteAdminTemplate = async (req, res, next) => {
+  try {
+    const template = await prisma.template.findUnique({
+      where: { id: req.params.id },
+      select: { id: true, name: true },
+    });
+    if (!template) return res.status(404).json({ success: false, message: 'Template not found.' });
+
+    await prisma.template.delete({ where: { id: req.params.id } });
+    console.log(`ADMIN_AUDIT template_deleted admin=${req.user.id} template=${template.id}`);
+    return sendSuccess(res, null, 'Template deleted.');
+  } catch (error) {
+    next(error);
+  }
+};
