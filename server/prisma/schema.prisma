@@ -427,6 +427,7 @@ model Template {
   category    String   // professional, modern, minimalist, creative, technical, executive, graduate, academic
   description String?
   previewUrl  String?
+  configuration Json?
   isActive    Boolean  @default(true)
   isPremium   Boolean  @default(false)
   displayOrder Int     @default(0)

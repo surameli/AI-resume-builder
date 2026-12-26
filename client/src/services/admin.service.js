@@ -50,3 +50,18 @@ export const getAdminJob = (id) =>
 
 export const deleteAdminJob = (id) =>
   api.delete(`/admin/jobs/${id}`);
+
+export const getAdminTemplates = (params) =>
+  api.get('/admin/templates', { params });
+
+export const getAdminTemplate = (id) =>
+  api.get(`/admin/templates/${id}`);
+
+export const createAdminTemplate = (payload) =>
+  api.post('/admin/templates', payload);
+
+export const updateAdminTemplate = (id, payload) =>
+  api.put(`/admin/templates/${id}`, payload);
+
+export const deleteAdminTemplate = (id) =>
+  api.delete(`/admin/templates/${id}`);

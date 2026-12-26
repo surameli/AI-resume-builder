@@ -888,3 +888,150 @@ export const deleteAdminJob = async (req, res, next) => {
     next(error);
   }
 };
+
+const makeSlug = (value) =>
+  value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+export const getAdminTemplates = async (req, res, next) => {
+  try {
+    const page = Math.max(Number(req.query.page) || 1, 1);
+    const limit = Math.min(Math.max(Number(req.query.limit) || 20, 1), 100);
+    const search = String(req.query.search || '').trim();
+    const category = String(req.query.category || '');
+    const access = String(req.query.access || '');
+    const status = String(req.query.status || '');
+
+    const where = {};
+    if (search) {
+      where.OR = [
+        { name: { contains: search, mode: 'insensitive' } },
+        { slug: { contains: search, mode: 'insensitive' } },
+        { description: { contains: search, mode: 'insensitive' } },
+      ];
+    }
+    if (category) where.category = category;
+    if (access === 'PREMIUM') where.isPremium = true;
+    if (access === 'FREE') where.isPremium = false;
+    if (status === 'ACTIVE') where.isActive = true;
+    if (status === 'INACTIVE') where.isActive = false;
+
+    const [templates, total, categories] = await Promise.all([
+      prisma.template.findMany({
+        where,
+        orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
+        skip: (page - 1) * limit,
+        take: limit,
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          category: true,
+          description: true,
+          previewUrl: true,
+          configuration: true,
+          isActive: true,
+          isPremium: true,
+          displayOrder: true,
+          createdAt: true,
+          updatedAt: true,
+          _count: { select: { resumes: true } },
+        },
+      }),
+      prisma.template.count({ where }),
+      prisma.template.findMany({
+        distinct: ['category'],
+        select: { category: true },
+        orderBy: { category: 'asc' },
+      }),
+    ]);
+
+    return sendSuccess(res, {
+      templates,
+      categories: categories.map((item) => item.category),
+      pagination: { page, limit, total, pages: Math.ceil(total / limit) },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAdminTemplate = async (req, res, next) => {
+  try {
+    const template = await prisma.template.findUnique({
+      where: { id: req.params.id },
+      include: { _count: { select: { resumes: true } } },
+    });
+    if (!template) return res.status(404).json({ success: false, message: 'Template not found.' });
+    return sendSuccess(res, { template });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const createAdminTemplate = async (req, res, next) => {
+  try {
+    const slug = makeSlug(req.body.slug || req.body.name);
+    if (!slug) return res.status(400).json({ success: false, message: 'A valid slug could not be generated.' });
+    const template = await prisma.template.create({
+      data: {
+        name: req.body.name,
+        slug,
+        category: req.body.category,
+        description: req.body.description || null,
+        previewUrl: req.body.previewUrl || null,
+        configuration: req.body.configuration || null,
+        isPremium: req.body.isPremium ?? false,
+        isActive: req.body.isActive ?? true,
+        displayOrder: req.body.displayOrder ?? 0,
+      },
+    });
+    console.log(`ADMIN_AUDIT template_created admin=${req.user.id} template=${template.id}`);
+    return sendSuccess(res, { template }, 'Template created.', 201);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateAdminTemplate = async (req, res, next) => {
+  try {
+    const data = { ...req.body };
+    if (data.slug !== undefined) data.slug = makeSlug(data.slug);
+    if (data.name !== undefined && data.slug === undefined) {
+      const existing = await prisma.template.findUnique({
+        where: { id: req.params.id },
+        select: { slug: true },
+      });
+      if (!existing) return res.status(404).json({ success: false, message: 'Template not found.' });
+    }
+    if (data.slug === '') return res.status(400).json({ success: false, message: 'A valid slug is required.' });
+
+    const template = await prisma.template.update({
+      where: { id: req.params.id },
+      data,
+    });
+    console.log(`ADMIN_AUDIT template_updated admin=${req.user.id} template=${template.id}`);
+    return sendSuccess(res, { template }, 'Template updated.');
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteAdminTemplate = async (req, res, next) => {
+  try {
+    const template = await prisma.template.findUnique({
+      where: { id: req.params.id },
+      select: { id: true, name: true },
+    });
+    if (!template) return res.status(404).json({ success: false, message: 'Template not found.' });
+
+    await prisma.template.delete({ where: { id: req.params.id } });
+    console.log(`ADMIN_AUDIT template_deleted admin=${req.user.id} template=${template.id}`);
+    return sendSuccess(res, null, 'Template deleted.');
+  } catch (error) {
+    next(error);
+  }
+};

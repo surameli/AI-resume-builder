@@ -55,6 +55,7 @@ import AdminUsers from './pages/admin/AdminUsers.jsx';
 import AdminResumes from './pages/admin/AdminResumes.jsx';
 import AdminCoverLetters from './pages/admin/AdminCoverLetters.jsx';
 import AdminJobs from './pages/admin/AdminJobs.jsx';
+import AdminTemplates from './pages/admin/AdminTemplates.jsx';
 
 const App = () => {
   return (
@@ -217,6 +218,11 @@ const App = () => {
           <Route path="/admin/jobs" element={
             <ProtectedRoute adminOnly>
               <AdminLayout><AdminJobs /></AdminLayout>
+            </ProtectedRoute>
+          } />
+          <Route path="/admin/templates" element={
+            <ProtectedRoute adminOnly>
+              <AdminLayout><AdminTemplates /></AdminLayout>
             </ProtectedRoute>
           } />
           <Route path="/admin/*" element={
