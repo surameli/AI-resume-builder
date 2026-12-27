@@ -105,15 +105,7 @@ By analyzing job descriptions, the AI system helps users identify important requ
 | Exports    | Puppeteer (PDF), docx package (DOCX) (Phase 7+)  |
 | Testing    | Jest + Supertest (backend), Vitest (frontend)     |
 
-## Prerequisites
 
-Make sure you have these installed before starting:
-
-- [Node.js](https://nodejs.org/) v18 or higher
-- [PostgreSQL](https://www.postgresql.org/download/) v14 or higher
-- npm v9 or higher
-
----
 <!-- ## Tech Stack
 
 **Frontend**
@@ -142,6 +134,15 @@ careercraft-ai/
 │   └── .env         # Environment variables
 └── README.md
 ```
+## Prerequisites
+
+Make sure you have these installed before starting:
+
+- [Node.js](https://nodejs.org/) v18 or higher
+- [PostgreSQL](https://www.postgresql.org/download/) v14 or higher
+- npm v9 or higher
+
+---
 
 ## Installation
 
